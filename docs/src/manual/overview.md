@@ -196,13 +196,16 @@ and documents the details in
 
 ## Exploring the Catalogue & Running Batches
 
-Use [`list_examples`](@ref) to print all 42 examples, or
+Use [`list_examples`](@ref) to get all 42 examples as a DataFrame, or
 [`run_examples`](@ref) to run a chapter, a list of examples, or the
 entire suite:
 
 ```julia
-# Print the catalogue of all examples
+# The catalogue of all examples as a DataFrame
 list_examples()
+
+# Examples of Chapter 11 only
+filter(:chapter => ==(11), list_examples())
 
 # Run all examples in Chapter 11
 run_examples(11)

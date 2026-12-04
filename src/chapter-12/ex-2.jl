@@ -1,42 +1,44 @@
 """
     ex_12_2() -> NamedTuple
 
-Example 12.2: Algorithm for Proven and Young (APY) inverse of ``G``
+Example 12.2: Algorithm for Proven and Young (APY) inverse of ``\\mathbf{G}``
 (Mrode & Pocrnic, 2023, Section 12.4; Misztal et al., 2014; Misztal, 2016).
 
 # Model Formulation and APY Theory
-For large populations, inverting ``G`` directly is computationally prohibitive (cubic
-complexity ``O(n^3)``). APY approximates ``G^{-1}`` with linear complexity by partitioning
-genotyped animals into **core** animals (c) and **non-core** animals (n):
+For large populations, inverting ``\\mathbf{G}`` directly is computationally prohibitive
+(cubic complexity ``O(n^3)``). APY approximates ``\\mathbf{G}^{-1}`` with linear complexity
+by partitioning genotyped animals into **core** animals (c) and **non-core** animals (n):
 ```math
-G_{\\mathrm{APY}}^{-1} =
+\\mathbf{G}_{\\mathrm{APY}}^{-1} =
 \\begin{bmatrix}
-G_{cc}^{-1} + G_{cc}^{-1} G_{cn} M_{nn}^{-1} G_{nc} G_{cc}^{-1} & -G_{cc}^{-1} G_{cn}
-    M_{nn}^{-1} \\\\
--M_{nn}^{-1} G_{nc} G_{cc}^{-1} & M_{nn}^{-1}
+\\mathbf{G}_{cc}^{-1} + \\mathbf{G}_{cc}^{-1} \\mathbf{G}_{cn} \\mathbf{M}_{nn}^{-1}
+    \\mathbf{G}_{nc} \\mathbf{G}_{cc}^{-1} & -\\mathbf{G}_{cc}^{-1} \\mathbf{G}_{cn}
+    \\mathbf{M}_{nn}^{-1} \\\\
+-\\mathbf{M}_{nn}^{-1} \\mathbf{G}_{nc} \\mathbf{G}_{cc}^{-1} & \\mathbf{M}_{nn}^{-1}
 \\end{bmatrix}
 ```
-where ``M_{nn}`` is a strictly diagonal matrix with elements:
+where ``\\mathbf{M}_{nn}`` is a strictly diagonal matrix with elements:
 ```math
-m_{ii} = g_{ii} - g_{ic} G_{cc}^{-1} g_{ci}
+m_{ii} = g_{ii} - \\mathbf{g}_{ic} \\mathbf{G}_{cc}^{-1} \\mathbf{g}_{ci}
 ```
 representing the conditional variance of non-core animal ``i`` given the core animals.
 
 # Key Concepts Illustrated
 1. **Core Animal Selection**: Bulls 15, 20, 22, and 26 chosen as core animals.
-2.  **Sparsity of APY Inverse**: The non-core block of ``G_{\\mathrm{APY}}^{-1}`` is
-   strictly diagonal.
+2.  **Sparsity of APY Inverse**: The non-core block of ``\\mathbf{G}_{\\mathrm{APY}}^{-1}``
+   is strictly diagonal.
 3. **The APY inverse written out** from its blocks and compared with `apy_ginv`;
    GBLUP MME written out and compared with `mme`.
 4.  **Comparison of DGVs**: Evaluating correlation between DGVs computed using exact
-   ``G^{-1}`` versus APY ``G_{\\mathrm{APY}}^{-1}`` (here ``r \\approx 0.95``).
+   ``\\mathbf{G}^{-1}`` versus APY ``\\mathbf{G}_{\\mathrm{APY}}^{-1}`` (here ``r \\approx
+   0.95``).
 
 # Note on Text Discrepancy
 The book omits the minus sign on the DGV for bull 17 (prints 0.471 instead of -0.471).
 
 # Returns
 A `NamedTuple` with fields:
-- `Gi`: APY inverse of the genomic relationship matrix ``G_{\\mathrm{APY}}^{-1}``.
+- `Gi`: APY inverse of the genomic relationship matrix ``\\mathbf{G}_{\\mathrm{APY}}^{-1}``.
 - `a_apy`: Direct genomic values computed using APY inverse.
 - `a_full`: Direct genomic values computed using exact full inverse.
 - `bulls`: The bulls with `core`, `dgv_full` and `dgv_apy` added.

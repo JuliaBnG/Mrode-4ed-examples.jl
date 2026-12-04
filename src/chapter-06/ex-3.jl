@@ -8,41 +8,47 @@ Example 6.3: Multivariate animal model with unequal design matrices and multi-tr
 Lactation fat yields in parities 1 and 2 are analyzed as two distinct, correlated traits.
 Unlike Example 6.1, the fixed effects design matrices differ across traits:
 ```math
-\\begin{bmatrix} y_1 \\\\ y_2 \\end{bmatrix} =
-\\begin{bmatrix} X_1 & 0 \\\\ 0 & X_2 \\end{bmatrix} \\begin{bmatrix} b_1 \\\\ b_2
+\\begin{bmatrix} \\mathbf{y}_1 \\\\ \\mathbf{y}_2 \\end{bmatrix} =
+\\begin{bmatrix} \\mathbf{X}_1 & 0 \\\\ 0 & \\mathbf{X}_2 \\end{bmatrix} \\begin{bmatrix}
+    \\mathbf{b}_1 \\\\ \\mathbf{b}_2
     \\end{bmatrix} +
-\\begin{bmatrix} Z_1 & 0 \\\\ 0 & Z_2 \\end{bmatrix} \\begin{bmatrix} a_1 \\\\ a_2
+\\begin{bmatrix} \\mathbf{Z}_1 & 0 \\\\ 0 & \\mathbf{Z}_2 \\end{bmatrix} \\begin{bmatrix}
+    \\mathbf{a}_1 \\\\ \\mathbf{a}_2
     \\end{bmatrix} +
-\\begin{bmatrix} e_1 \\\\ e_2 \\end{bmatrix}
+\\begin{bmatrix} \\mathbf{e}_1 \\\\ \\mathbf{e}_2 \\end{bmatrix}
 ```
 where:
-- ``X_1`` models HYS effects in parity 1, and ``X_2`` models HYS effects in parity 2.
-- ``G_0 = \\begin{bmatrix} 35.0 & 28.0 \\\\ 28.0 & 30.0 \\end{bmatrix}``,
-  ``R_0 = \\begin{bmatrix} 65.0 & 27.0 \\\\ 27.0 & 70.0 \\end{bmatrix}``.
+- ``\\mathbf{X}_1`` models HYS effects in parity 1, and ``\\mathbf{X}_2`` models HYS effects
+  in parity 2.
+- ``\\mathbf{G}_0 = \\begin{bmatrix} 35.0 & 28.0 \\\\ 28.0 & 30.0 \\end{bmatrix}``,
+  ``\\mathbf{R}_0 = \\begin{bmatrix} 65.0 & 27.0 \\\\ 27.0 & 70.0 \\end{bmatrix}``.
 
 # Key Concepts Illustrated
 1. **From repeated records to traits**: the lactation records of Example 5.1
    (one row per record) are reshaped with `unstack` to one row per cow, with
    fat yield and HYS of each parity as columns. Animal-level results are
    added as columns of the pedigree.
-2. **Unequal Fixed Effects Design Matrices**: HYS 1–2 occur only in parity 1
-   and HYS 3–4 only in parity 2, so each trait has its own ``X_t``. The MME
-   of Example 6.1 hold with ``\\mathrm{blockdiag}(X_1, X_2)`` in place of
-   ``I_2 \\otimes X``:
+2. **Unequal Fixed Effects Design Matrices**: HYS 1–2 occur only in parity 1 and HYS 3–4
+   only in parity 2, so each trait has its own ``\\mathbf{X}_t``. The MME of Example 6.1
+   hold with ``\\mathrm{blockdiag}(\\mathbf{X}_1, \\mathbf{X}_2)`` in place of
+   ``\\mathbf{I}_2 \\otimes \\mathbf{X}``:
    ```math
    \\begin{bmatrix}
-   X_b' R^{-1} X_b & X_b' R^{-1} Z_b \\\\
-   Z_b' R^{-1} X_b & Z_b' R^{-1} Z_b + G_0^{-1} \\otimes A^{-1}
+   \\mathbf{X}_b' \\mathbf{R}^{-1} \\mathbf{X}_b & \\mathbf{X}_b' \\mathbf{R}^{-1}
+       \\mathbf{Z}_b \\\\
+   \\mathbf{Z}_b' \\mathbf{R}^{-1} \\mathbf{X}_b & \\mathbf{Z}_b' \\mathbf{R}^{-1}
+       \\mathbf{Z}_b + \\mathbf{G}_0^{-1} \\otimes \\mathbf{A}^{-1}
    \\end{bmatrix},
-   \\quad X_b = \\begin{bmatrix} X_1 & 0 \\\\ 0 & X_2 \\end{bmatrix},
-   \\quad Z_b = I_2 \\otimes Z,
-   \\quad R^{-1} = R_0^{-1} \\otimes I,
+   \\quad \\mathbf{X}_b = \\begin{bmatrix} \\mathbf{X}_1 & 0 \\\\ 0 & \\mathbf{X}_2
+       \\end{bmatrix},
+   \\quad \\mathbf{Z}_b = \\mathbf{I}_2 \\otimes \\mathbf{Z},
+   \\quad \\mathbf{R}^{-1} = \\mathbf{R}_0^{-1} \\otimes \\mathbf{I},
    ```
    written out explicitly and compared with `mt_stack`, `mt_blocks`, and
    `mt_rinv`.
-3. **Multi-Trait Daughter Yield Deviation (DYD)** (Section 6.4.2):
-   Computes matrix weights ``W_2^{\\mathrm{prog}}`` and ``M_3`` for calculating sire DYD
-   from correlated multi-trait records of daughters.
+3. **Multi-Trait Daughter Yield Deviation (DYD)** (Section 6.4.2): Computes matrix weights
+   ``\\mathbf{W}_2^{\\mathrm{prog}}`` and ``\\mathbf{M}_3`` for calculating sire DYD from
+   correlated multi-trait records of daughters.
 
 # Note on Text Discrepancy
 The book prints ``\\mathrm{YD}_{4,1} = 25.7`` although ``201 - 175.7 = 25.3``.

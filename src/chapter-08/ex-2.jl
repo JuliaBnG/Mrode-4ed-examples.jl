@@ -7,27 +7,28 @@ Example 8.2: Reduced Animal Model (RAM) with maternal effects
 # Model Formulation
 In RAM with maternal effects, only parents are included in the random equations:
 ```math
-y = Xb + Z_1 u_p + Z_2 m_p + S pe_{\\mathrm{mat}} + e^*
+\\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{Z}_1 \\mathbf{u}_p + \\mathbf{Z}_2
+    \\mathbf{m}_p + \\mathbf{S} \\mathbf{pe}_{\\mathrm{mat}} + \\mathbf{e}^*
 ```
 where:
 -  Direct effects of non-parents are absorbed into their parents' direct effects (via
-  ``Z_1``).
+  ``\\mathbf{Z}_1``).
 -  Maternal effects of dams are included directly (dams are always parents, represented in
-  ``Z_2``).
+  ``\\mathbf{Z}_2``).
 - After solving the reduced MME:
-  1. Direct breeding values ``\\hat{u}`` of non-parents are back-solved from parent averages
-     and Mendelian sampling deviations.
-  2.  Maternal breeding values ``\\hat{m}`` of non-parents are back-solved using the
-     regression of maternal Mendelian sampling on direct Mendelian sampling:
-     ``\\hat{m}_i = \\mathrm{PA}(m) + \\frac{\\sigma_{um}}{\\sigma_u^2}
-      [\\hat{u}_i - \\mathrm{PA}(u)]``.
+  1. Direct breeding values ``\\hat{\\mathbf{u}}`` of non-parents are back-solved from
+     parent averages and Mendelian sampling deviations.
+  2.  Maternal breeding values ``\\hat{\\mathbf{m}}`` of non-parents are back-solved using
+     the regression of maternal Mendelian sampling on direct Mendelian sampling:
+     ``\\hat{m}_i = \\mathrm{PA}(m) + \\frac{\\sigma_{um}}{\\sigma_u^2} [\\hat{u}_i -
+     \\mathrm{PA}(u)]``.
 
 # Key Concepts Illustrated
 1. **Same data as Example 8.1**, one row per animal; parents, Mendelian-sampling
    factors and all solutions are added as columns.
 2. **Heterogeneous residuals**: records of non-parents carry the Mendelian
    sampling of their direct effect, ``\\sigma_e^2 + m_i g_{11}``, so the reduced
-   MME are in the general ``R^{-1}`` form, written out explicitly and compared
+   MME are in the general ``\\mathbf{R}^{-1}`` form, written out explicitly and compared
    with `mme(...; Rinv)`.
 3. **Back-solving** direct (Eqn 8.8) and maternal (Eqn 8.10) effects of
    non-parents, computed explicitly and compared with `ram_backsolve`.

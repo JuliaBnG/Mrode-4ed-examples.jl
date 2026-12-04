@@ -6,17 +6,21 @@ Information (AI-REML) and Expectation–Maximization (EM-REML) (Mrode & Pocrnic,
 Section 17.7; Patterson & Thompson, 1971; Gilmour et al., 1995).
 
 # Model Formulation
-For the univariate animal model ``y = Xb + Za + e`` with ``a \\sim N(0, A \\sigma_a^2)``,
-``e \\sim N(0, I \\sigma_e^2)``, and phenotypic covariance ``V = ZAZ' \\sigma_a^2 +
-I \\sigma_e^2``, the restricted log-likelihood (up to an additive constant) is:
+For the univariate animal model ``\\mathbf{y} = \\mathbf{X}\\mathbf{b} +
+\\mathbf{Z}\\mathbf{a} + \\mathbf{e}`` with ``\\mathbf{a} \\sim N(0, \\mathbf{A}
+\\sigma_a^2)``, ``\\mathbf{e} \\sim N(0, \\mathbf{I} \\sigma_e^2)``, and phenotypic
+covariance ``\\mathbf{V} = \\mathbf{Z}\\mathbf{A}\\mathbf{Z}' \\sigma_a^2 + \\mathbf{I}
+\\sigma_e^2``, the restricted log-likelihood (up to an additive constant) is:
 ```math
-\\log L_R = -\\frac{1}{2} \\left( \\log |C| + \\log |A| + N \\log \\sigma_e^2 + q \\log
-    \\sigma_a^2 + y' P y \\right)
+\\log L_R = -\\frac{1}{2} \\left( \\log |\\mathbf{C}| + \\log |\\mathbf{A}| + N \\log
+    \\sigma_e^2 + q \\log
+    \\sigma_a^2 + \\mathbf{y}' \\mathbf{P} \\mathbf{y} \\right)
 ```
-where ``C`` is the MME coefficient matrix in the general ``R^{-1}`` form (built with
-``R^{-1} = I/\\sigma_e^2`` and ``A^{-1}/\\sigma_a^2``), ``q`` is the number of animals in
-the pedigree, and ``y'Py = y'R^{-1}y - \\hat{\\theta}' r`` is the generalized residual
-quadratic form.
+where ``\\mathbf{C}`` is the MME coefficient matrix in the general ``\\mathbf{R}^{-1}`` form
+(built with ``\\mathbf{R}^{-1} = \\mathbf{I}/\\sigma_e^2`` and
+``\\mathbf{A}^{-1}/\\sigma_a^2``), ``q`` is the number of animals in the pedigree, and
+``\\mathbf{y}'\\mathbf{P}\\mathbf{y} = \\mathbf{y}'\\mathbf{R}^{-1}\\mathbf{y} -
+\\hat{\\boldsymbol{\\theta}}' \\mathbf{r}`` is the generalized residual quadratic form.
 
 # Key Concepts Illustrated
 1. **Restricted log-likelihood and first EM iterate written out from the MME**: Using the
@@ -24,9 +28,11 @@ quadratic form.
    ``(\\sigma_e^2 = 0.4,\\, \\sigma_a^2 = 0.2)`` and write out both ``\\log L_R`` and the
    first EM-REML update (Eqns 17.5–17.6):
    ```math
-   \\sigma_a^{2(1)} = \\frac{\\hat{a}' A^{-1} \\hat{a} + \\mathrm{tr}(A^{-1} C^{aa})
+   \\sigma_a^{2(1)} = \\frac{\\hat{\\mathbf{a}}' \\mathbf{A}^{-1} \\hat{\\mathbf{a}} +
+       \\mathrm{tr}(\\mathbf{A}^{-1} \\mathbf{C}^{aa})
    \\sigma_e^2}{q}, \\quad
-   \\sigma_e^{2(1)} = \\frac{y'y - \\hat{\\theta}' W'y}{N - r(X)},
+   \\sigma_e^{2(1)} = \\frac{\\mathbf{y}'\\mathbf{y} - \\hat{\\boldsymbol{\\theta}}'
+       \\mathbf{W}'\\mathbf{y}}{N - r(\\mathbf{X})},
    ```
    verifying both against `reml`.
 2. **AI-REML vs EM-REML convergence**: AI-REML replaces expensive trace evaluations with

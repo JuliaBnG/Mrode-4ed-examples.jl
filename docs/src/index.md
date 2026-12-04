@@ -21,12 +21,14 @@ the **[JuliaBnG](https://github.com/JuliaBnG)** packages, and verifies
 the numerical results against the tables printed in the book:
 
 - **[RelationshipMatrices.jl](https://github.com/JuliaBnG/RelationshipMatrices.jl)**:
-  Pedigree numerator relationship matrix $A$ and its inverse $A^{-1}$
-  (including unknown parent groups and sire–MGS pedigrees), genetic
-  group contributions $Q$, genomic relationship matrix $G$, single-step
-  inverse $H^{-1}$, APY inverse $G_{\mathrm{APY}}^{-1}$, tuning of $G$
-  to $A_{22}$, pedigree and genomic dominance $D$, epistatic $G_{AA}$,
-  and breed-specific partial relationship matrices.
+  Pedigree numerator relationship matrix $\mathbf{A}$ and its inverse
+  $\mathbf{A}^{-1}$ (including unknown parent groups and sire–MGS
+  pedigrees), genetic group contributions $\mathbf{Q}$, genomic
+  relationship matrix $\mathbf{G}$, single-step inverse
+  $\mathbf{H}^{-1}$, APY inverse $\mathbf{G}_{\mathrm{APY}}^{-1}$,
+  tuning of $\mathbf{G}$ to $\mathbf{A}_{22}$, pedigree and genomic
+  dominance $\mathbf{D}$, epistatic $\mathbf{G}_{AA}$, and
+  breed-specific partial relationship matrices.
 - **[Breeding.jl](https://github.com/JuliaBnG/Breeding.jl)**: General
   sparse MME assembly and solvers, prediction error variances,
   reliabilities and EBV partitions, genomic prediction (SNP-BLUP,
@@ -50,10 +52,10 @@ the numerical results against the tables printed in the book:
 - **Written for Students**: Rather than hiding the algebra behind a
   black-box solver, each script that solves MME first writes them out
   explicitly as a Julia block matrix (`[X'X X'Z; Z'X Z'Z + λ * Ai]`,
-  `[X'Ri*X X'Ri*W; ...]`, Kronecker forms, or $T'T + \Sigma$) and
-  compares it with `mme(...)`. Pedigrees, phenotypes, and solutions are
-  stored together in `DataFrame`s so you can inspect data and
-  predictions side by side.
+  `[X'Ri*X X'Ri*W; ...]`, Kronecker forms, or $\mathbf{T}'\mathbf{T} +
+  \boldsymbol{\Sigma}$) and compares it with `mme(...)`. Pedigrees,
+  phenotypes, and solutions are stored together in `DataFrame`s so you
+  can inspect data and predictions side by side.
 - **392 Automated Numerical Checks**: The examples verify both the
   equivalence of the hand-written equations or algorithms with the
   library routines and the agreement of the solutions with the numbers

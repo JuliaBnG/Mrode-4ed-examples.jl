@@ -6,16 +6,19 @@ for piglet weaning weight (Mrode & Pocrnic, 2023, Section 5.3).
 
 # Model Formulation
 ```math
-y = Xb + Za + Wc + e
+\\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{Z}\\mathbf{a} + \\mathbf{W}\\mathbf{c} +
+    \\mathbf{e}
 ```
 where:
-- ``y`` is the vector of weaning weights for 10 piglets (animals 6 to 15).
-- ``b`` is the vector of fixed sex effects (Male, Female).
-- ``a`` is the vector of random animal additive genetic effects (breeding values)
-  for all 15 animals in the pedigree, with ``\\mathrm{var}(a) = A \\sigma_a^2``.
-- ``c`` is the vector of random common environmental effects (litters of dams 2, 4, and 5),
-  with ``\\mathrm{var}(c) = I \\sigma_c^2``.
-- ``e`` is the random residual error, with ``\\mathrm{var}(e) = I \\sigma_e^2``.
+- ``\\mathbf{y}`` is the vector of weaning weights for 10 piglets (animals 6 to 15).
+- ``\\mathbf{b}`` is the vector of fixed sex effects (Male, Female).
+- ``\\mathbf{a}`` is the vector of random animal additive genetic effects (breeding values)
+  for all 15 animals in the pedigree, with ``\\mathrm{var}(\\mathbf{a}) = \\mathbf{A}
+  \\sigma_a^2``.
+- ``\\mathbf{c}`` is the vector of random common environmental effects (litters of dams 2,
+  4, and 5), with ``\\mathrm{var}(\\mathbf{c}) = \\mathbf{I} \\sigma_c^2``.
+- ``\\mathbf{e}`` is the random residual error, with ``\\mathrm{var}(\\mathbf{e}) =
+  \\mathbf{I} \\sigma_e^2``.
 -  Variance components: ``\\sigma_a^2 = 20.0``, ``\\sigma_c^2 = 15.0``,
   ``\\sigma_e^2 = 65.0``. Total phenotypic variance ``\\sigma_P^2 = 100.0``. Heritability
   ``h^2 = 0.20``; common environment ratio ``c^2 = \\sigma_c^2 / \\sigma_P^2 = 0.15``.
@@ -34,12 +37,16 @@ where:
    ``\\lambda_c = \\sigma_e^2/\\sigma_c^2``,
    ```math
    \\begin{bmatrix}
-   X'X & X'Z & X'W \\\\
-   Z'X & Z'Z + \\lambda_a A^{-1} & Z'W \\\\
-   W'X & W'Z & W'W + \\lambda_c I
+   \\mathbf{X}'\\mathbf{X} & \\mathbf{X}'\\mathbf{Z} & \\mathbf{X}'\\mathbf{W} \\\\
+   \\mathbf{Z}'\\mathbf{X} & \\mathbf{Z}'\\mathbf{Z} + \\lambda_a \\mathbf{A}^{-1} &
+       \\mathbf{Z}'\\mathbf{W} \\\\
+   \\mathbf{W}'\\mathbf{X} & \\mathbf{W}'\\mathbf{Z} & \\mathbf{W}'\\mathbf{W} + \\lambda_c
+       \\mathbf{I}
    \\end{bmatrix}
-   \\begin{bmatrix}\\hat{b} \\\\ \\hat{a} \\\\ \\hat{c}\\end{bmatrix} =
-   \\begin{bmatrix}X'y \\\\ Z'y \\\\ W'y\\end{bmatrix},
+   \\begin{bmatrix}\\hat{\\mathbf{b}} \\\\ \\hat{\\mathbf{a}} \\\\
+       \\hat{\\mathbf{c}}\\end{bmatrix} =
+   \\begin{bmatrix}\\mathbf{X}'\\mathbf{y} \\\\ \\mathbf{Z}'\\mathbf{y} \\\\
+       \\mathbf{W}'\\mathbf{y}\\end{bmatrix},
    ```
    written out explicitly and compared with `mme`.
 

@@ -5,36 +5,46 @@ Example 15.2: Joint analysis of a continuous trait (birth weight, BW) and a bina
 trait (calving difficulty, CD) (Mrode & Pocrnic, 2023, Section 15.3; Foulley et al., 1983).
 
 # Model Formulation
-Let trait 1 be continuous (birth weight, ``y``) and trait 2 be binary (calving difficulty,
-``w \\in \\{0, 1\\}`` governed by an underlying continuous liability ``\\ell``):
+Let trait 1 be continuous (birth weight, ``\\mathbf{y}``) and trait 2 be binary (calving
+difficulty, ``w \\in \\{0, 1\\}`` governed by an underlying continuous liability
+``\\boldsymbol{\\ell}``):
 ```math
 \\begin{aligned}
-y &= X_1 b_1 + Z_1 u_1 + e_1 \\\\
-\\ell &= X_2 b_2 + Z_2 u_2 + e_2
+\\mathbf{y} &= \\mathbf{X}_1 \\mathbf{b}_1 + \\mathbf{Z}_1 \\mathbf{u}_1 + \\mathbf{e}_1
+    \\\\
+\\boldsymbol{\\ell} &= \\mathbf{X}_2 \\mathbf{b}_2 + \\mathbf{Z}_2 \\mathbf{u}_2 +
+    \\mathbf{e}_2
 \\end{aligned}
 ```
-with sire transmitting abilities ``u = [u_1';\\ u_2']' \\sim N(0, G_0 \\otimes A)`` and
-residuals ``e \\sim N(0, R_0 \\otimes I)``, where:
+with sire transmitting abilities ``\\mathbf{u} = [\\mathbf{u}_1';\\ \\mathbf{u}_2']' \\sim
+N(0, \\mathbf{G}_0 \\otimes \\mathbf{A})`` and residuals ``\\mathbf{e} \\sim N(0,
+\\mathbf{R}_0 \\otimes \\mathbf{I})``, where:
 ```math
-G_0 = \\begin{bmatrix} \\sigma_{u_1}^2 & \\sigma_{u_{12}} \\\\ \\sigma_{u_{12}} &
+\\mathbf{G}_0 = \\begin{bmatrix} \\sigma_{u_1}^2 & \\sigma_{u_{12}} \\\\ \\sigma_{u_{12}} &
     \\sigma_{u_2}^2 \\end{bmatrix}, \\quad
-R_0 = \\begin{bmatrix} \\sigma_{e_1}^2 & \\sigma_{e_{12}} \\\\ \\sigma_{e_{12}} & 1
+\\mathbf{R}_0 = \\begin{bmatrix} \\sigma_{e_1}^2 & \\sigma_{e_{12}} \\\\ \\sigma_{e_{12}} &
+    1
     \\end{bmatrix}
 ```
 (the residual variance of liability is fixed to 1 for identifiability).
 
-Conditioning the liability ``\\ell`` on the observed birth weight ``y`` gives:
+Conditioning the liability ``\\boldsymbol{\\ell}`` on the observed birth weight
+``\\mathbf{y}`` gives:
 ```math
-\\ell \\mid y = X_2 b_2 + Z_2 u_2 + \\beta (y - X_1 b_1 - Z_1 u_1) + e_{2\\mid 1}
-= X_2 \\tau + Z_2 \\nu + \\beta (y - \\bar{y}) + e_{2\\mid 1}
+\\boldsymbol{\\ell} \\mid \\mathbf{y} = \\mathbf{X}_2 \\mathbf{b}_2 + \\mathbf{Z}_2
+    \\mathbf{u}_2 + \\beta (\\mathbf{y} - \\mathbf{X}_1 \\mathbf{b}_1 - \\mathbf{Z}_1
+    \\mathbf{u}_1) + \\mathbf{e}_{2\\mid 1}
+= \\mathbf{X}_2 \\boldsymbol{\\tau} + \\mathbf{Z}_2 \\boldsymbol{\\nu} + \\beta
+    (\\mathbf{y} - \\bar{y}) + \\mathbf{e}_{2\\mid 1}
 ```
 where:
 - ``\\beta = \\sigma_{e_{12}} / \\sigma_{e_1}^2`` is the residual regression of liability on
   BW.
 - ``\\sigma_{e_{2\\mid 1}}^2 = 1 - \\beta^2 \\sigma_{e_1}^2`` is the conditional residual
   variance of liability.
-- ``\\tau`` and ``\\nu = u_2 - \\beta u_1`` are the reparameterized fixed and sire effects
-  on conditional liability, with BW centred on its mean ``\\bar{y} = 43.02``.
+- ``\\boldsymbol{\\tau}`` and ``\\boldsymbol{\\nu} = \\mathbf{u}_2 - \\beta \\mathbf{u}_1``
+  are the reparameterized fixed and sire effects on conditional liability, with BW centred
+  on its mean ``\\bar{y} = 43.02``.
 
 # Key Concepts Illustrated
 1. **Calving records and sire summary tables**: All 47 calvings (sire, origin, season, sex,
@@ -42,19 +52,20 @@ where:
    predicted probabilities of difficult calving from both models are collected in a `sires`
    table.
 2. **Joint threshold–linear estimation and probability of difficult calving**: Solving
-   iteratively via `joint_binary_quantitative` yields ``(\\hat{b}_1, \\hat{u}_1)`` for BW
-   and ``(\\hat{\\tau}, \\hat{\\nu})`` on the conditional liability scale, from which the
-   total sire effect on liability is ``\\hat{u}_2 = \\hat{\\nu} + \\hat{\\beta}\\hat{u}_1``.
-   For a specific subclass (origin 2, season 1, male calf) and sire ``j``, the probability
-   of a difficult calving is
+   iteratively via `joint_binary_quantitative` yields ``(\\hat{\\mathbf{b}}_1,
+   \\hat{\\mathbf{u}}_1)`` for BW and ``(\\hat{\\boldsymbol{\\tau}},
+   \\hat{\\boldsymbol{\\nu}})`` on the conditional liability scale, from which the total
+   sire effect on liability is ``\\hat{\\mathbf{u}}_2 = \\hat{\\boldsymbol{\\nu}} +
+   \\hat{\\beta}\\hat{\\mathbf{u}}_1``. For a specific subclass (origin 2, season 1, male
+   calf) and sire ``j``, the probability of a difficult calving is
    ``\\Phi\\!\\left(\\hat{\\tau}_{\\text{sub}} + \\hat{\\nu}_j +
    \\hat{\\beta}(\\hat{b}_{1,\\text{sub}} - \\bar{y})\\right)``.
 3. **Bivariate linear model approximation**: Treating the ``0/1`` calving difficulty score
    as a continuous trait gives the standard bivariate MME of [`ex_06_1`](@ref) with sire
-   effects,
-   ``[R_0^{-1} \\otimes X'X\\ R_0^{-1} \\otimes X'Z;\\ R_0^{-1} \\otimes Z'X\\ R_0^{-1}
-   \\otimes Z'Z + G_0^{-1} \\otimes A^{-1}]``,
-   written out with `kron` and verified against `mme`.
+   effects, ``[\\mathbf{R}_0^{-1} \\otimes \\mathbf{X}'\\mathbf{X}\\ \\mathbf{R}_0^{-1}
+   \\otimes \\mathbf{X}'\\mathbf{Z};\\ \\mathbf{R}_0^{-1} \\otimes \\mathbf{Z}'\\mathbf{X}\\
+   \\mathbf{R}_0^{-1} \\otimes \\mathbf{Z}'\\mathbf{Z} + \\mathbf{G}_0^{-1} \\otimes
+   \\mathbf{A}^{-1}]``, written out with `kron` and verified against `mme`.
 
 # Returns
 A `JointBinaryResult` with the BW solutions `b1` (fixed) and `u1` (sires), the

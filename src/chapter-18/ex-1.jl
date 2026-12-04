@@ -51,13 +51,14 @@ Example 18.1: Gibbs sampling for a univariate animal model (Mrode & Pocrnic, 202
 Section 18.2; Wang et al., 1994).
 
 # Model Formulation
-For the univariate animal model ``y = Xb + Za + e`` with MME coefficient matrix ``C`` and
+For the univariate animal model ``\\mathbf{y} = \\mathbf{X}\\mathbf{b} +
+\\mathbf{Z}\\mathbf{a} + \\mathbf{e}`` with MME coefficient matrix ``\\mathbf{C}`` and
 right-hand side ``r`` (in the ``\\lambda = \\sigma_e^2/\\sigma_a^2`` form):
-1. **Location parameters** ``\\theta = [b;\\ a]``: Each unknown ``\\theta_i`` has a
-   univariate normal full conditional distribution given all other parameters
-   ``\\theta_{-i}``:
+1. **Location parameters** ``\\boldsymbol{\\theta} = [\\mathbf{b};\\ \\mathbf{a}]``: Each
+   unknown ``\\theta_i`` has a univariate normal full conditional distribution given all
+   other parameters ``\\boldsymbol{\\theta}_{-i}``:
    ```math
-   \\theta_i \\mid \\theta_{-i}, y, \\sigma_e^2, \\sigma_a^2 \\sim
+   \\theta_i \\mid \\boldsymbol{\\theta}_{-i}, \\mathbf{y}, \\sigma_e^2, \\sigma_a^2 \\sim
        N\\!\\left(\\tilde{\\theta}_i,\\; \\frac{\\sigma_e^2}{C_{ii}}\\right), \\quad
    \\tilde{\\theta}_i = \\frac{1}{C_{ii}}\\left(r_i - \\sum_{j \\neq i} C_{ij}
        \\theta_j\\right).
@@ -66,22 +67,24 @@ right-hand side ``r`` (in the ``\\lambda = \\sigma_e^2/\\sigma_a^2`` form):
    ``(\\nu_a, S_a^2)`` and ``(\\nu_e, S_e^2)``, the full conditionals are:
    ```math
    \\begin{aligned}
-   \\sigma_a^2 \\mid a &\\sim \\chi^{-2}\\!\\left(\\nu_a + q, \\;
-       \\frac{\\nu_a S_a^2 + a' A^{-1} a}{\\nu_a + q}\\right), \\\\
-   \\sigma_e^2 \\mid e &\\sim \\chi^{-2}\\!\\left(\\nu_e + N, \\;
-       \\frac{\\nu_e S_e^2 + e' e}{\\nu_e + N}\\right).
+   \\sigma_a^2 \\mid \\mathbf{a} &\\sim \\chi^{-2}\\!\\left(\\nu_a + q, \\;
+       \\frac{\\nu_a S_a^2 + \\mathbf{a}' \\mathbf{A}^{-1} \\mathbf{a}}{\\nu_a +
+           q}\\right), \\\\
+   \\sigma_e^2 \\mid \\mathbf{e} &\\sim \\chi^{-2}\\!\\left(\\nu_e + N, \\;
+       \\frac{\\nu_e S_e^2 + \\mathbf{e}' \\mathbf{e}}{\\nu_e + N}\\right).
    \\end{aligned}
    ```
 
 # Key Concepts Illustrated
 1. **Round 1 written out as a single-site loop**: Using the 8-animal data table of
    [`ex_04_1`](@ref), we write out one full sweep of single-site updates from
-   ``\\theta = 0`` using the textbook's 10 standard normal deviates (`FixedNormals`) and
-   verify that it matches `gibbs_sweep!` and the book's Round 1 numbers.
+   ``\\boldsymbol{\\theta} = 0`` using the textbook's 10 standard normal deviates
+   (`FixedNormals`) and verify that it matches `gibbs_sweep!` and the book's Round 1
+   numbers.
 2. **Convergence of posterior means to BLUP when variances are fixed**: Running 8
    independent MCMC chains with ``\\sigma_a^2 = 20`` and ``\\sigma_e^2 = 40`` fixed confirms
-   that the posterior mean of ``\\theta`` equals the analytical MME solution ``C^{-1}r``
-   within Monte Carlo standard error.
+   that the posterior mean of ``\\boldsymbol{\\theta}`` equals the analytical MME solution
+   ``\\mathbf{C}^{-1}\\mathbf{r}`` within Monte Carlo standard error.
 3. **Full Gibbs sampling and proper priors**: With flat priors (``\\nu_e = \\nu_a = -2,
    S^2 = 0``) and only 5 records, the joint posterior is improper near ``\\sigma_a^2 = 0``
    and the chain is absorbed there; proper scaled inverse-``\\chi^2`` priors (``\\nu = 4``)

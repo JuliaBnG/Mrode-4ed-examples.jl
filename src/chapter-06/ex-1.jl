@@ -20,20 +20,23 @@ Example 6.1: Multivariate animal model with equal design matrices and no missing
 For two traits measured on the same individuals (weaning gain WWG and post-weaning gain
 PWG):
 ```math
-\\begin{bmatrix} y_1 \\\\ y_2 \\end{bmatrix} =
-\\begin{bmatrix} X_1 & 0 \\\\ 0 & X_2 \\end{bmatrix} \\begin{bmatrix} b_1 \\\\ b_2
+\\begin{bmatrix} \\mathbf{y}_1 \\\\ \\mathbf{y}_2 \\end{bmatrix} =
+\\begin{bmatrix} \\mathbf{X}_1 & 0 \\\\ 0 & \\mathbf{X}_2 \\end{bmatrix} \\begin{bmatrix}
+    \\mathbf{b}_1 \\\\ \\mathbf{b}_2
     \\end{bmatrix} +
-\\begin{bmatrix} Z_1 & 0 \\\\ 0 & Z_2 \\end{bmatrix} \\begin{bmatrix} a_1 \\\\ a_2
+\\begin{bmatrix} \\mathbf{Z}_1 & 0 \\\\ 0 & \\mathbf{Z}_2 \\end{bmatrix} \\begin{bmatrix}
+    \\mathbf{a}_1 \\\\ \\mathbf{a}_2
     \\end{bmatrix} +
-\\begin{bmatrix} e_1 \\\\ e_2 \\end{bmatrix}
+\\begin{bmatrix} \\mathbf{e}_1 \\\\ \\mathbf{e}_2 \\end{bmatrix}
 ```
 where:
-- Design matrices are identical: ``X_1 = X_2 = X`` and ``Z_1 = Z_2 = Z``.
-- Genetic (co)variance: ``\\mathrm{var}(a) = G_0 \\otimes A`` with
-  ``G_0 = \\begin{bmatrix} 20.0 & 18.0 \\\\ 18.0 & 40.0 \\end{bmatrix}``
+- Design matrices are identical: ``\\mathbf{X}_1 = \\mathbf{X}_2 = \\mathbf{X}`` and
+  ``\\mathbf{Z}_1 = \\mathbf{Z}_2 = \\mathbf{Z}``.
+- Genetic (co)variance: ``\\mathrm{var}(\\mathbf{a}) = \\mathbf{G}_0 \\otimes \\mathbf{A}``
+  with ``\\mathbf{G}_0 = \\begin{bmatrix} 20.0 & 18.0 \\\\ 18.0 & 40.0 \\end{bmatrix}``
   (genetic correlation ``r_g = 18 / \\sqrt{20 \\times 40} = 0.636``).
-- Residual (co)variance: ``\\mathrm{var}(e) = R_0 \\otimes I`` with
-  ``R_0 = \\begin{bmatrix} 40.0 & 11.0 \\\\ 11.0 & 30.0 \\end{bmatrix}``
+- Residual (co)variance: ``\\mathrm{var}(\\mathbf{e}) = \\mathbf{R}_0 \\otimes \\mathbf{I}``
+  with ``\\mathbf{R}_0 = \\begin{bmatrix} 40.0 & 11.0 \\\\ 11.0 & 30.0 \\end{bmatrix}``
   (residual correlation ``r_e = 11 / \\sqrt{40 \\times 30} = 0.318``).
 
 # Key Concepts Illustrated
@@ -41,14 +44,17 @@ where:
    in one `DataFrame`; all animal-level results (multi-trait and univariate
    EBV, PEV, reliabilities) are added as columns.
 2. **Multi-Trait BLUP**: with equal design matrices and no missing records,
-   and traits stacked (``y = \\mathrm{vec}(Y)``), the MME are
+   and traits stacked (``\\mathbf{y} = \\mathrm{vec}(\\mathbf{Y})``), the MME are
    ```math
    \\begin{bmatrix}
-   R_0^{-1} \\otimes X'X & R_0^{-1} \\otimes X'Z \\\\
-   R_0^{-1} \\otimes Z'X & R_0^{-1} \\otimes Z'Z + G_0^{-1} \\otimes A^{-1}
+   \\mathbf{R}_0^{-1} \\otimes \\mathbf{X}'\\mathbf{X} & \\mathbf{R}_0^{-1} \\otimes
+       \\mathbf{X}'\\mathbf{Z} \\\\
+   \\mathbf{R}_0^{-1} \\otimes \\mathbf{Z}'\\mathbf{X} & \\mathbf{R}_0^{-1} \\otimes
+       \\mathbf{Z}'\\mathbf{Z} + \\mathbf{G}_0^{-1} \\otimes \\mathbf{A}^{-1}
    \\end{bmatrix}
-   \\begin{bmatrix}\\hat{b} \\\\ \\hat{a}\\end{bmatrix} =
-   \\begin{bmatrix}(R_0^{-1} \\otimes X') y \\\\ (R_0^{-1} \\otimes Z') y\\end{bmatrix},
+   \\begin{bmatrix}\\hat{\\mathbf{b}} \\\\ \\hat{\\mathbf{a}}\\end{bmatrix} =
+   \\begin{bmatrix}(\\mathbf{R}_0^{-1} \\otimes \\mathbf{X}') \\mathbf{y} \\\\
+       (\\mathbf{R}_0^{-1} \\otimes \\mathbf{Z}') \\mathbf{y}\\end{bmatrix},
    ```
    written out with `kron` and compared with the general set-up by
    `mt_stack`, `mt_blocks`, and `mt_rinv`, which also handles missing records
@@ -56,10 +62,10 @@ where:
 3. **Comparison with Univariate BLUP**: Demonstrating changes in EBV ranking and
    information borrowing due to genetic and environmental covariances.
 4. **Multi-Trait Reliabilities** (Section 6.2.4):
-   Prediction error variance matrix ``P = \\mathrm{diag}(C^{22})``, with
+   Prediction error variance matrix ``\\mathbf{P} = \\mathrm{diag}(\\mathbf{C}^{22})``, with
    ``r_{ij}^2 = 1 - P_{ij} / G_{0, jj}``.
-5. **Multi-Trait EBV Partition** (Section 6.2.3):
-   Matrix decomposition ``\\hat{a}_i = W_1 \\mathrm{PA}_i + W_2 \\mathrm{YD}_i``.
+5. **Multi-Trait EBV Partition** (Section 6.2.3): Matrix decomposition ``\\hat{a}_i =
+   \\mathbf{W}_1 \\mathrm{PA}_i + \\mathbf{W}_2 \\mathrm{YD}_i``.
 
 # Returns
 A `NamedTuple` with fields:

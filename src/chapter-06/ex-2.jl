@@ -7,32 +7,36 @@ Example 6.2: Multivariate animal model with equal design matrices and missing re
 # Model Formulation
 When some animals lack records for one or more traits (e.g. calves 4 and 9 have WWG but
 missing PWG), the residual covariance structure cannot be represented by a simple Kronecker
-product ``R_0 \\otimes I``. Instead:
+product ``\\mathbf{R}_0 \\otimes \\mathbf{I}``. Instead:
 ```math
-R^{-1} = \\bigoplus_{i=1}^n R_i^{-1}
+\\mathbf{R}^{-1} = \\bigoplus_{i=1}^n \\mathbf{R}_i^{-1}
 ```
-where ``R_i`` is the submatrix of ``R_0`` corresponding to the traits observed on individual
-``i``.
+where ``\\mathbf{R}_i`` is the submatrix of ``\\mathbf{R}_0`` corresponding to the traits
+observed on individual ``i``.
 
 # Key Concepts Illustrated
 1. **One table for the data**: pedigree, sex and both traits of all 9 animals
    in one `DataFrame`, with `missing` for the PWG of calves 4 and 9;
    multi-trait and univariate EBV are added as columns.
 2. **Handling Missing Multi-Trait Records**: the MME of Example 6.1 still
-   hold if each missing record is set to 0 and ``R^{-1}`` is padded, i.e. a
-   calf with observed traits ``S`` contributes ``(R_0[S,S])^{-1}`` on those
+   hold if each missing record is set to 0 and ``\\mathbf{R}^{-1}`` is padded, i.e. a
+   calf with observed traits ``S`` contributes ``(\\mathbf{R}_0[S,S])^{-1}`` on those
    traits and zeros elsewhere:
    ```math
    \\begin{bmatrix}
-   (I_2 \\otimes X)' R^{-1} (I_2 \\otimes X) &
-       (I_2 \\otimes X)' R^{-1} (I_2 \\otimes Z) \\\\
-   (I_2 \\otimes Z)' R^{-1} (I_2 \\otimes X) &
-       (I_2 \\otimes Z)' R^{-1} (I_2 \\otimes Z) + G_0^{-1} \\otimes A^{-1}
+   (\\mathbf{I}_2 \\otimes \\mathbf{X})' \\mathbf{R}^{-1} (\\mathbf{I}_2 \\otimes
+       \\mathbf{X}) &
+       (\\mathbf{I}_2 \\otimes \\mathbf{X})' \\mathbf{R}^{-1} (\\mathbf{I}_2 \\otimes
+           \\mathbf{Z}) \\\\
+   (\\mathbf{I}_2 \\otimes \\mathbf{Z})' \\mathbf{R}^{-1} (\\mathbf{I}_2 \\otimes
+       \\mathbf{X}) &
+       (\\mathbf{I}_2 \\otimes \\mathbf{Z})' \\mathbf{R}^{-1} (\\mathbf{I}_2 \\otimes
+           \\mathbf{Z}) + \\mathbf{G}_0^{-1} \\otimes \\mathbf{A}^{-1}
    \\end{bmatrix}.
    ```
    This form is written out explicitly and compared with `mt_stack`,
    `mt_blocks`, and `mt_rinv`, which drop the missing records instead and
-   invert the submatrices of ``R_0`` once per missing pattern.
+   invert the submatrices of ``\\mathbf{R}_0`` once per missing pattern.
 3. **Information Borrowing Across Correlated Traits**:
    Even without a record on PWG, calves 4 and 9 obtain PWG EBVs from their own
    WWG records (via genetic correlation ``r_g = 0.636``) and their relatives' records.

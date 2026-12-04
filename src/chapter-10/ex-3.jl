@@ -6,30 +6,34 @@ Example 10.3: Covariance functions and linear spline models
 
 # Model Formulation and Theory
 Covariance functions provide a continuous representation of genetic (co)variance across age
-or time. Given a discrete covariance matrix ``G`` at ages ``t_1, t_2, \\dots, t_p`` and
-normalized Legendre polynomials ``\\Phi``:
+or time. Given a discrete covariance matrix ``\\mathbf{G}`` at ages ``t_1, t_2, \\dots,
+t_p`` and normalized Legendre polynomials ``\\boldsymbol{\\Phi}``:
 ```math
-G = \\Phi C \\Phi' \\implies \\hat{C} = \\Phi^{-1} G (\\Phi')^{-1}
+\\mathbf{G} = \\boldsymbol{\\Phi} \\mathbf{C} \\boldsymbol{\\Phi}' \\implies
+    \\hat{\\mathbf{C}} = \\boldsymbol{\\Phi}^{-1} \\mathbf{G} (\\boldsymbol{\\Phi}')^{-1}
 ```
 where:
-- ``C`` is the coefficient matrix of the covariance function.
+- ``\\mathbf{C}`` is the coefficient matrix of the covariance function.
 -  Covariance between any two ages ``t_i`` and ``t_j`` is given by
-  ``\\phi(t_i)' C \\phi(t_j)``.
+  ``\\boldsymbol{\\phi}(t_i)' \\mathbf{C} \\boldsymbol{\\phi}(t_j)``.
 -  Reduced-order approximation (Section 10.4.1): Fitting a ``k \\times k`` coefficient
   matrix (here ``k = 2``) to an original ``3 \\times 3`` matrix via Weighted Least Squares
-  (WLS) using the asymptotic covariance matrix of sample (co)variances ``V``, evaluated by a
-  ``\\chi^2`` goodness-of-fit test.
+  (WLS) using the asymptotic covariance matrix of sample (co)variances ``\\mathbf{V}``,
+  evaluated by a ``\\chi^2`` goodness-of-fit test.
 -  Linear spline model (Section 10.3.5): Continuous piecewise linear functions defined by
   knot points.
 
 # Key Concepts Illustrated
-1. **Full-Order Fit**: Computed directly as ``\\hat{C} = \\Phi^{-1} G (\\Phi')^{-1}`` (in
-   Julia `Φ \\ G / Φ'`) and verified against `covariance_function`.
+1. **Full-Order Fit**: Computed directly as ``\\hat{\\mathbf{C}} = \\boldsymbol{\\Phi}^{-1}
+   \\mathbf{G} (\\boldsymbol{\\Phi}')^{-1}`` (in Julia `Φ \\ G / Φ'`) and verified against
+   `covariance_function`.
 2. **Reduced-Order Fit by WLS**: Written out explicitly using the identity
-   ``\\mathrm{vec}(\\Phi C \\Phi') = (\\Phi \\otimes \\Phi)\\,\\mathrm{vec}(C)``. The design
-   matrix for the unique elements is ``X = L(\\Phi_2 \\otimes \\Phi_2)D``, where ``L``
-   selects the lower triangle of ``G`` and ``D`` is the duplication matrix of ``C``,
-   verified against `covariance_function`.
+   ``\\mathrm{vec}(\\boldsymbol{\\Phi} \\mathbf{C} \\boldsymbol{\\Phi}') =
+   (\\boldsymbol{\\Phi} \\otimes \\boldsymbol{\\Phi})\\,\\mathrm{vec}(\\mathbf{C})``. The
+   design matrix for the unique elements is ``\\mathbf{X} =
+   \\mathbf{L}(\\boldsymbol{\\Phi}_2 \\otimes \\boldsymbol{\\Phi}_2)\\mathbf{D}``, where
+   ``\\mathbf{L}`` selects the lower triangle of ``\\mathbf{G}`` and ``\\mathbf{D}`` is the
+   duplication matrix of ``\\mathbf{C}``, verified against `covariance_function`.
 3. **Continuous (Co)variance Trajectory**: Evaluates genetic variances and covariances at
    any age along the trajectory, tabulated over 90–240 days for both the full- and
    reduced-order covariance functions.

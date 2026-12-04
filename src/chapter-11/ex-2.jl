@@ -8,7 +8,7 @@ Example 11.2: SNP-BLUP with random marker effects (unweighted and EDC-weighted)
 SNP-BLUP assumes all markers have infinitesimal effects drawn from a common normal
 distribution:
 ```math
-y = \\mathbf{1}\\mu + Z g + e
+\\mathbf{y} = \\mathbf{1}\\mu + \\mathbf{Z} \\mathbf{g} + \\mathbf{e}
 ```
 where:
 -  ``g_j \\sim N(0, \\sigma_g^2)`` with
@@ -17,15 +17,15 @@ where:
   ``\\alpha_{\\mathrm{SNP}} = \\frac{\\sigma_e^2}{\\sigma_g^2} = k
   \\frac{\\sigma_e^2}{\\sigma_a^2}``.
 - Direct Genomic Values (DGV) for reference animals and selection candidates:
-  ``\\mathrm{DGV} = Z \\hat{g}``.
+  ``\\mathrm{DGV} = \\mathbf{Z} \\hat{\\mathbf{g}}``.
 
 # Key Concepts Illustrated
 1. **Tables**: SNP effects in a table of SNPs (with allele frequencies), DGV
    as columns of the bull table; the genotypes stay a matrix.
-2. **MME in the general form**,
-   ``[\\mathbf{1}'R^{-1}\\mathbf{1} \\quad \\mathbf{1}'R^{-1}Z; \\quad
-   Z'R^{-1}\\mathbf{1} \\quad Z'R^{-1}Z + I/\\sigma_g^2]``,
-   unweighted and EDC-weighted as in Example 11.1; written out and compared with `mme`.
+2. **MME in the general form**, ``[\\mathbf{1}'\\mathbf{R}^{-1}\\mathbf{1} \\quad
+   \\mathbf{1}'\\mathbf{R}^{-1}\\mathbf{Z}; \\quad \\mathbf{Z}'\\mathbf{R}^{-1}\\mathbf{1}
+   \\quad \\mathbf{Z}'\\mathbf{R}^{-1}\\mathbf{Z} + \\mathbf{I}/\\sigma_g^2]``, unweighted
+   and EDC-weighted as in Example 11.1; written out and compared with `mme`.
 3. **Monomorphic SNPs**: SNPs 7 and 8 do not segregate among the reference
    bulls; their centred columns are confounded with the mean, so their
    effects are exactly zero.

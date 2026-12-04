@@ -8,11 +8,13 @@ Example 15.1: Threshold (probit) sire model for calving ease in three ordered ca
 Calving ease is scored in 3 ordered categories (1 = normal, 2 = slight difficulty, 3 =
 extreme difficulty) governed by an underlying unobservable continuous liability ``\\ell``:
 ```math
-\\ell = Xb + Z s + e, \\quad e \\sim N(0, 1)
+\\boldsymbol{\\ell} = \\mathbf{X}\\mathbf{b} + \\mathbf{Z} \\mathbf{s} + \\mathbf{e},
+    \\quad e \\sim N(0, 1)
 ```
 with fixed thresholds ``t_1 < t_2`` (setting ``t_0 = -\\infty, t_3 = +\\infty``) such that
 an observation falls in category ``k`` if ``t_{k-1} < \\ell \\le t_k``. The probability of
-observing category ``k`` given linear predictor ``\\eta = x' b + z' s`` is:
+observing category ``k`` given linear predictor ``\\eta = \\mathbf{x}' \\mathbf{b} +
+\\mathbf{z}' \\mathbf{s}`` is:
 ```math
 P(Y = k \\mid \\eta) = \\Phi(t_k - \\eta) - \\Phi(t_{k-1} - \\eta)
 ```
@@ -22,9 +24,9 @@ where:
   identifiability.
 -  Sire transmitting ability variance on the liability scale is ``\\sigma_s^2 = 1/19``
   (variance ratio ``\\alpha = 19``).
--  Thresholds ``t`` and location parameters ``\\theta = [b; s]`` are estimated jointly by
-  Fisher scoring (iteratively reweighted generalized linear mixed model via
-  `threshold_model`).
+-  Thresholds ``\\mathbf{t}`` and location parameters ``\\boldsymbol{\\theta} =
+  [\\mathbf{b}; \\mathbf{s}]`` are estimated jointly by Fisher scoring (iteratively
+  reweighted generalized linear mixed model via `threshold_model`).
 - Category probabilities by sire subclass are computed with `category_probabilities`.
 
 # Key Concepts Illustrated
@@ -32,17 +34,16 @@ where:
    a `DataFrame` with one row per herd–sex–sire subclass and the counts (`n1`, `n2`, `n3`)
    in each calving-ease category. For the linear sire model comparison, we expand the
    subclass counts to one row per calving using `stack` and row repetition.
-2. **Fisher scoring on the liability scale**: Thresholds ``t = [t_1, t_2]``, fixed herd and
-   sex effects ``b``, and sire transmitting abilities ``u`` are estimated jointly via
-   `threshold_model` (with herd 1 and male constrained to zero), and asymptotic standard
-   errors are obtained from the inverse information matrix.
-3. **Translating liability solutions back to the probability scale**: Because ``\\hat{u}``
-   is on the underlying standard-normal liability scale, we compute the predicted
-   probability of each calving-ease category for a given sire as
-   ``P_k = \\Phi(t_k - \\eta) - \\Phi(t_{k-1} - \\eta)`` (checked against
-   `category_probabilities`), both for a specific subclass (female calves in herd 1) and
-   averaged across all four herd × sex subclasses. All sire solutions and probabilities are
-   collected in a `sires` table.
+2. **Fisher scoring on the liability scale**: Thresholds ``\\mathbf{t} = [t_1, t_2]``, fixed
+   herd and sex effects ``\\mathbf{b}``, and sire transmitting abilities ``\\mathbf{u}`` are
+   estimated jointly via `threshold_model` (with herd 1 and male constrained to zero), and
+   asymptotic standard errors are obtained from the inverse information matrix.
+3. **Translating liability solutions back to the probability scale**: Because
+   ``\\hat{\\mathbf{u}}`` is on the underlying standard-normal liability scale, we compute
+   the predicted probability of each calving-ease category for a given sire as ``P_k =
+   \\Phi(t_k - \\eta) - \\Phi(t_{k-1} - \\eta)`` (checked against `category_probabilities`),
+   both for a specific subclass (female calves in herd 1) and averaged across all four herd
+   × sex subclasses. All sire solutions and probabilities are collected in a `sires` table.
 
 # Note on Text Discrepancy
 The linear-model column in Table 15.3 of the book cannot be reproduced from the category

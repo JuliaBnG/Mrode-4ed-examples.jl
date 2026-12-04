@@ -7,25 +7,30 @@ Example 11.13: Multivariate GBLUP for beef calves
 # Model Formulation
 A multi-trait genomic model extending Example 6.1 to genomic evaluations:
 ```math
-\\begin{bmatrix} y_1 \\\\ y_2 \\end{bmatrix} =
-(I_2 \\otimes X) \\begin{bmatrix} b_1 \\\\ b_2 \\end{bmatrix} +
-(I_2 \\otimes Z) \\begin{bmatrix} a_{g1} \\\\ a_{g2} \\end{bmatrix} +
-\\begin{bmatrix} e_1 \\\\ e_2 \\end{bmatrix}
+\\begin{bmatrix} \\mathbf{y}_1 \\\\ \\mathbf{y}_2 \\end{bmatrix} =
+(\\mathbf{I}_2 \\otimes \\mathbf{X}) \\begin{bmatrix} \\mathbf{b}_1 \\\\ \\mathbf{b}_2
+    \\end{bmatrix} +
+(\\mathbf{I}_2 \\otimes \\mathbf{Z}) \\begin{bmatrix} \\mathbf{a}_{g1} \\\\
+    \\mathbf{a}_{g2} \\end{bmatrix} +
+\\begin{bmatrix} \\mathbf{e}_1 \\\\ \\mathbf{e}_2 \\end{bmatrix}
 ```
 where:
 - Two traits (WWG and PWG) are evaluated simultaneously on 5 calves (animals 4 to 8).
-- Genotypic data for 10 SNPs are used to construct the genomic relationship matrix ``G``
-  via VanRaden (2008) method 1.
-- Random genomic effects have covariance ``\\mathrm{var}(a_g) = G_0 \\otimes G`` with
-  ``G_0 = \\begin{bmatrix} 20.0 & 18.0 \\\\ 18.0 & 40.0 \\end{bmatrix}``.
-- Residual errors have covariance ``\\mathrm{var}(e) = R_0 \\otimes I`` with
-  ``R_0 = \\begin{bmatrix} 40.0 & 11.0 \\\\ 11.0 & 30.0 \\end{bmatrix}``.
+- Genotypic data for 10 SNPs are used to construct the genomic relationship matrix
+  ``\\mathbf{G}`` via VanRaden (2008) method 1.
+- Random genomic effects have covariance ``\\mathrm{var}(\\mathbf{a}_g) = \\mathbf{G}_0
+  \\otimes \\mathbf{G}`` with ``\\mathbf{G}_0 = \\begin{bmatrix} 20.0 & 18.0 \\\\ 18.0 &
+  40.0 \\end{bmatrix}``.
+- Residual errors have covariance ``\\mathrm{var}(\\mathbf{e}) = \\mathbf{R}_0 \\otimes
+  \\mathbf{I}`` with ``\\mathbf{R}_0 = \\begin{bmatrix} 40.0 & 11.0 \\\\ 11.0 & 30.0
+  \\end{bmatrix}``.
 
 # Key Concepts Illustrated
-1. **Same MME as Example 6.1**, with ``Z = I`` and ``G`` in place of ``A``:
-   ``[R_0^{-1} \\otimes X'X\\ R_0^{-1} \\otimes X';\\ R_0^{-1} \\otimes X\\ R_0^{-1}
-   \\otimes I + G_0^{-1} \\otimes G^{-1}]``, written out with `kron` and
-   compared with `mme`.
+1. **Same MME as Example 6.1**, with ``\\mathbf{Z} = \\mathbf{I}`` and ``\\mathbf{G}`` in
+   place of ``\\mathbf{A}``: ``[\\mathbf{R}_0^{-1} \\otimes \\mathbf{X}'\\mathbf{X}\\
+   \\mathbf{R}_0^{-1} \\otimes \\mathbf{X}';\\ \\mathbf{R}_0^{-1} \\otimes \\mathbf{X}\\
+   \\mathbf{R}_0^{-1} \\otimes \\mathbf{I} + \\mathbf{G}_0^{-1} \\otimes
+   \\mathbf{G}^{-1}]``, written out with `kron` and compared with `mme`.
 2. **Tables**: the calves with both traits; their DGV and, for comparison, the
    pedigree-based multi-trait EBV of Example 6.1 are added as columns.
 

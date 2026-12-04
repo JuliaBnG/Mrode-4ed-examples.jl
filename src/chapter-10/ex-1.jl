@@ -24,9 +24,10 @@ where:
    and stacked with `stack` to one row per test day. Daily and 305-day EBVs, permanent
    environmental effects, yield deviations, and partition weights are added as columns of
    the pedigree `DataFrame`.
-2. **MME Formulation**: Assembled as ``T'T + \\Sigma`` with ``T = [X_1\\ X_2\\ Z\\ Q]``,
-   where row ``i`` of ``X_2`` is the row of ``\\Phi`` for the DIM of record ``i``, and
-   verified against `mme`.
+2. **MME Formulation**: Assembled as ``\\mathbf{T}'\\mathbf{T} + \\boldsymbol{\\Sigma}``
+   with ``\\mathbf{T} = [\\mathbf{X}_1\\ \\mathbf{X}_2\\ \\mathbf{Z}\\ \\mathbf{Q}]``, where
+   row ``i`` of ``\\mathbf{X}_2`` is the row of ``\\boldsymbol{\\Phi}`` for the DIM of
+   record ``i``, and verified against `mme`.
 3. **Legendre Polynomials for Lactation Curves**: Orthogonal polynomials evaluated over
    standardized days in milk.
 4. **Fixed Regression Test-Day Model**: Fits a single average population curve to all cows,
@@ -37,9 +38,9 @@ where:
 
 # Note on Text Discrepancy
 The book's printed values for the fixed lactation curve from DIM 174 on (11.0407, 10.9156,
-etc.) do not match ``\\Phi \\hat{\\beta}_2`` (e.g. at DIM 174,
-``\\Phi_{174} \\hat{\\beta}_2 = 11.099``). The exact curve values are checked and verified
-here.
+etc.) do not match ``\\boldsymbol{\\Phi} \\hat{\\boldsymbol{\\beta}}_2`` (e.g. at DIM 174,
+``\\boldsymbol{\\Phi}_{174} \\hat{\\boldsymbol{\\beta}}_2 = 11.099``). The exact curve
+values are checked and verified here.
 
 # Returns
 A `NamedTuple` with fields:

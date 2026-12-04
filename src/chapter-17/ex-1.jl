@@ -6,41 +6,51 @@ fitting canonical sums of squares (Mrode & Pocrnic, 2023, Sections 17.3 and 17.5
 1953).
 
 # Model Formulation
-For the sire model ``y = Xb + Zs + e`` with ``\\mathrm{var}(s) = I \\sigma_s^2`` and
-``\\mathrm{var}(e) = I \\sigma_e^2``:
+For the sire model ``\\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{Z}\\mathbf{s} +
+\\mathbf{e}`` with ``\\mathrm{var}(\\mathbf{s}) = \\mathbf{I} \\sigma_s^2`` and
+``\\mathrm{var}(\\mathbf{e}) = \\mathbf{I} \\sigma_e^2``:
 1. **Henderson's Method 3** (Section 17.3) equates reductions in sums of squares to their
    expectations:
-   - Fixed-effects reduction: ``R(b) = y' X (X'X)^- X' y = F``.
-   - Full-model reduction: ``R(b, s) = \\hat{b}' X' y + \\hat{s}' Z' y = F + S``.
-   - Sire sum of squares adjusted for fixed effects: ``S = R(b, s) - R(b)``.
-   - Residual sum of squares: ``R = y'y - R(b, s)``.
-   With ``S_X = I - X (X'X)^- X'``, the expectations are
-   ``\\mathrm{E}(R) = (N - r(X, Z)) \\sigma_e^2`` and
-   ``\\mathrm{E}(S) = \\mathrm{tr}(Z' S_X Z) \\sigma_s^2 + (r(X, Z) - r(X)) \\sigma_e^2``,
-   giving unbiased estimators:
+   - Fixed-effects reduction: ``R(\\mathbf{b}) = \\mathbf{y}' \\mathbf{X}
+     (\\mathbf{X}'\\mathbf{X})^- \\mathbf{X}' \\mathbf{y} = F``.
+   - Full-model reduction: ``R(\\mathbf{b}, \\mathbf{s}) = \\hat{\\mathbf{b}}' \\mathbf{X}'
+     \\mathbf{y} + \\hat{\\mathbf{s}}' \\mathbf{Z}' \\mathbf{y} = F + S``.
+   - Sire sum of squares adjusted for fixed effects: ``S = R(\\mathbf{b}, \\mathbf{s}) -
+     R(\\mathbf{b})``.
+   - Residual sum of squares: ``R = \\mathbf{y}'\\mathbf{y} - R(\\mathbf{b}, \\mathbf{s})``.
+   With ``\\mathbf{S}_X = \\mathbf{I} - \\mathbf{X} (\\mathbf{X}'\\mathbf{X})^-
+   \\mathbf{X}'``, the expectations are ``\\mathrm{E}(R) = (N - r(\\mathbf{X}, \\mathbf{Z}))
+   \\sigma_e^2`` and ``\\mathrm{E}(S) = \\mathrm{tr}(\\mathbf{Z}' \\mathbf{S}_X \\mathbf{Z})
+   \\sigma_s^2 + (r(\\mathbf{X}, \\mathbf{Z}) - r(\\mathbf{X})) \\sigma_e^2``, giving
+   unbiased estimators:
    ```math
-   \\hat{\\sigma}_e^2 = \\frac{R}{N - r(X, Z)}, \\quad
-   \\hat{\\sigma}_s^2 = \\frac{S - (r(X, Z) - r(X)) \\hat{\\sigma}_e^2}{\\mathrm{tr}(Z' S_X
-       Z)}.
+   \\hat{\\sigma}_e^2 = \\frac{R}{N - r(\\mathbf{X}, \\mathbf{Z})}, \\quad
+   \\hat{\\sigma}_s^2 = \\frac{S - (r(\\mathbf{X}, \\mathbf{Z}) - r(\\mathbf{X}))
+       \\hat{\\sigma}_e^2}{\\mathrm{tr}(\\mathbf{Z}' \\mathbf{S}_X
+       \\mathbf{Z})}.
    ```
-2. **Canonical Sums of Squares** (Section 17.5) Diagonalizing ``Z' S_X Z`` forms orthogonal
-   sire contrasts ``Q's`` with eigenvalues ``w_i`` and independent mean squares
-   ``\\mathrm{E}(\\mathrm{MS}_i) = \\sigma_e^2 + w_i \\sigma_s^2``, along with
-   ``\\mathrm{E}(\\mathrm{MS}_e) = \\sigma_e^2``. Writing ``\\mathrm{MS} = C\\theta +
-   \\epsilon`` with ``\\theta = [\\sigma_e^2;\\ \\sigma_s^2]``:
-   - **OLS**: ``\\hat{\\theta} = (C'C)^{-1} C' \\mathrm{MS}``.
-   - **Iterated GLS**: ``\\hat{\\theta} = (C' V^{-1} C)^{-1} C' V^{-1} \\mathrm{MS}`` with
-     ``V = \\mathrm{diag}\\!\\left(2\\,\\mathrm{E}(\\mathrm{MS}_i)^2 / \\nu_i\\right)``
-     updated at each iterate.
+2. **Canonical Sums of Squares** (Section 17.5) Diagonalizing ``\\mathbf{Z}' \\mathbf{S}_X
+   \\mathbf{Z}`` forms orthogonal sire contrasts ``\\mathbf{Q}'\\mathbf{s}`` with
+   eigenvalues ``w_i`` and independent mean squares ``\\mathrm{E}(\\mathrm{MS}_i) =
+   \\sigma_e^2 + w_i \\sigma_s^2``, along with ``\\mathrm{E}(\\mathrm{MS}_e) =
+   \\sigma_e^2``. Writing ``\\mathbf{MS} = \\mathbf{C}\\boldsymbol{\\theta} +
+   \\boldsymbol{\\epsilon}`` with ``\\boldsymbol{\\theta} = [\\sigma_e^2;\\ \\sigma_s^2]``:
+   - **OLS**: ``\\hat{\\boldsymbol{\\theta}} = (\\mathbf{C}'\\mathbf{C})^{-1} \\mathbf{C}'
+     \\mathbf{MS}``.
+   - **Iterated GLS**: ``\\hat{\\boldsymbol{\\theta}} = (\\mathbf{C}' \\mathbf{V}^{-1}
+     \\mathbf{C})^{-1} \\mathbf{C}' \\mathbf{V}^{-1} \\mathbf{MS}`` with ``\\mathbf{V} =
+     \\mathrm{diag}\\!\\left(2\\,\\mathrm{E}(\\mathrm{MS}_i)^2 / \\nu_i\\right)`` updated at
+     each iterate.
 
 # Key Concepts Illustrated
-1. **Method 3 written out from projections**: We compute ``R(b)`` and ``R(b, s)`` directly
-   using `pinv`, evaluate ``\\mathrm{tr}(Z' S_X Z)``, and verify the reductions and variance
-   estimates against `henderson3`.
+1. **Method 3 written out from projections**: We compute ``R(\\mathbf{b})`` and
+   ``R(\\mathbf{b}, \\mathbf{s})`` directly using `pinv`, evaluate
+   ``\\mathrm{tr}(\\mathbf{Z}' \\mathbf{S}_X \\mathbf{Z})``, and verify the reductions and
+   variance estimates against `henderson3`.
 2. **OLS and iterated GLS written out**: From the canonical sire contrasts
    (`sire_contrasts`), OLS is simply `C \\ ms`, and iterated GLS is a 3-line loop updating
-   the diagonal weight matrix ``V^{-1}``; both are checked against `fit_mean_squares`, and
-   the estimates of all three methods are compared in a table `est`.
+   the diagonal weight matrix ``\\mathbf{V}^{-1}``; both are checked against
+   `fit_mean_squares`, and the estimates of all three methods are compared in a table `est`.
 
 # Notes on Text Discrepancies
 In Section 17.5, the book prints 0.143 and 0.079 for the unweighted OLS fit (exact OLS on

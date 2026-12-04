@@ -5,25 +5,30 @@ Example 18.2: Multivariate block Gibbs sampling for a bivariate animal model (Mr
 Pocrnic, 2023, Section 18.3).
 
 # Model Formulation
-For ``t`` traits measured on ``N`` animals with observation matrix ``Y`` (``N \\times t``),
-genetic covariance ``\\mathrm{var}(u) = G_0 \\otimes A``, and residual covariance
-``\\mathrm{var}(e) = R_0 \\otimes I``:
-- **Inverse-Wishart conjugate priors**: Placing ``G_0 \\sim W^{-1}(\\nu_u, V_u)`` and
-  ``R_0 \\sim W^{-1}(\\nu_e, V_e)`` yields inverse-Wishart full conditional distributions:
+For ``t`` traits measured on ``N`` animals with observation matrix ``\\mathbf{Y}`` (``N
+\\times t``), genetic covariance ``\\mathrm{var}(\\mathbf{u}) = \\mathbf{G}_0 \\otimes
+\\mathbf{A}``, and residual covariance ``\\mathrm{var}(\\mathbf{e}) = \\mathbf{R}_0 \\otimes
+\\mathbf{I}``:
+- **Inverse-Wishart conjugate priors**: Placing ``\\mathbf{G}_0 \\sim W^{-1}(\\nu_u,
+  \\mathbf{V}_u)`` and ``\\mathbf{R}_0 \\sim W^{-1}(\\nu_e, \\mathbf{V}_e)`` yields
+  inverse-Wishart full conditional distributions:
   ```math
   \\begin{aligned}
-  G_0 \\mid u &\\sim W^{-1}\\!\\left(\\nu_u + q, \\; V_u + U' A^{-1} U\\right), \\\\
-  R_0 \\mid e &\\sim W^{-1}\\!\\left(\\nu_e + N, \\; V_e + E' E\\right),
+  \\mathbf{G}_0 \\mid \\mathbf{u} &\\sim W^{-1}\\!\\left(\\nu_u + q, \\; \\mathbf{V}_u +
+      \\mathbf{U}' \\mathbf{A}^{-1} \\mathbf{U}\\right), \\\\
+  \\mathbf{R}_0 \\mid \\mathbf{e} &\\sim W^{-1}\\!\\left(\\nu_e + N, \\; \\mathbf{V}_e +
+      \\mathbf{E}' \\mathbf{E}\\right),
   \\end{aligned}
   ```
-  where ``U`` (``q \\times t``) and ``E`` (``N \\times t``) are the matrices of animal
-  breeding values and residuals across traits.
+  where ``\\mathbf{U}`` (``q \\times t``) and ``\\mathbf{E}`` (``N \\times t``) are the
+  matrices of animal breeding values and residuals across traits.
 - **Data augmentation for missing records**: When an animal has trait 1 (WWG) observed but
   trait 2 (PWG) missing, the missing phenotype is sampled at each Gibbs sweep from its
   conditional normal distribution given the observed trait:
   ```math
-  y_{i,2} \\mid y_{i,1}, b, u, R_0 \\sim N\\!\\left(
-  x_i'b_2 + u_{i,2} + \\frac{r_{12}}{r_{11}}(y_{i,1} - x_i'b_1 - u_{i,1}), \\;
+  y_{i,2} \\mid y_{i,1}, \\mathbf{b}, \\mathbf{u}, \\mathbf{R}_0 \\sim N\\!\\left(
+  \\mathbf{x}_i'\\mathbf{b}_2 + u_{i,2} + \\frac{r_{12}}{r_{11}}(y_{i,1} -
+      \\mathbf{x}_i'\\mathbf{b}_1 - u_{i,1}), \\;
   r_{22} - \\frac{r_{12}^2}{r_{11}}\\right),
   ```
   restoring a complete ``N \\times t`` data matrix so that the complete-data MME and
@@ -31,21 +36,22 @@ genetic covariance ``\\mathrm{var}(u) = G_0 \\otimes A``, and residual covarianc
 
 # Key Concepts Illustrated
 1. **Equivalence with multi-trait BLUP**: Using the 8-animal data table of
-   [`ex_06_1`](@ref), we run 8 independent chains with ``R_0`` and ``G_0`` fixed
-   (`gibbs_mt`) and verify that the posterior means converge to the exact bivariate BLUP
-   solutions (stored side by side in `ped`).
+   [`ex_06_1`](@ref), we run 8 independent chains with ``\\mathbf{R}_0`` and
+   ``\\mathbf{G}_0`` fixed (`gibbs_mt`) and verify that the posterior means converge to the
+   exact bivariate BLUP solutions (stored side by side in `ped`).
 2. **Data augmentation in action**: Setting calf 4's PWG record to `missing`, we compute the
    conditional normal distribution ``N(\\mu_{2\\mid 1}, \\sigma_{e_{2\\mid 1}}^2)``
    explicitly at the BLUP solutions and verify that the augmented Gibbs sampler converges to
    the BLUP of the same data with calf 4's PWG missing (the missing-record pattern of
    [`ex_06_2`](@ref)).
-3. **Sampling ``R_0`` and ``G_0``**: With proper inverse-Wishart priors (``\\nu = 10``)
-   centred on ``R_0`` and ``G_0``, we compare prior and posterior covariance means in a
-   summary table.
+3. **Sampling ``\\mathbf{R}_0`` and ``\\mathbf{G}_0``**: With proper inverse-Wishart priors
+   (``\\nu = 10``) centred on ``\\mathbf{R}_0`` and ``\\mathbf{G}_0``, we compare prior and
+   posterior covariance means in a summary table.
 
 # Returns
 A `NamedTuple` with fields:
-- `f`: Full multivariate Gibbs chain with ``R_0`` and ``G_0`` sampled (`GibbsResult`).
+- `f`: Full multivariate Gibbs chain with ``\\mathbf{R}_0`` and ``\\mathbf{G}_0`` sampled
+  (`GibbsResult`).
 - `ped`: The data table with `blup_wwg`, `blup_pwg`, `post_wwg`, and `post_pwg` added.
 """
 function ex_18_2()

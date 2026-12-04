@@ -7,9 +7,9 @@ Examples 11.9–11.12: Bayesian alphabetic models (BayesA, BayesB, BayesC, and B
 # Model Formulation and Priors
 The Bayesian regression model is:
 ```math
-y = \\mathbf{1}\\mu + \\sum_{j=1}^m z_j g_j + e
+\\mathbf{y} = \\mathbf{1}\\mu + \\sum_{j=1}^m \\mathbf{z}_j g_j + \\mathbf{e}
 ```
-with uncentered genotypes ``Z``, flat prior on the mean ``\\mu``, and
+with uncentered genotypes ``\\mathbf{Z}``, flat prior on the mean ``\\mu``, and
 ``e_i \\sim N(0, \\sigma_e^2)``. The methods differ in the prior distribution placed on
 marker effects ``g_j`` and variances ``\\sigma_{gj}^2``:
 -  **BayesA** (Example 11.9): Every marker has an effect; marker variances
@@ -27,21 +27,23 @@ marker effects ``g_j`` and variances ``\\sigma_{gj}^2``:
 
 # Key Concepts Illustrated
 1. **Fast Gibbs Sampling via Residual Updating**: Instead of solving full linear systems
-   each cycle, residuals ``e = y - \\mathbf{1}\\mu - Z g`` are updated one marker at a time:
+   each cycle, residuals ``\\mathbf{e} = \\mathbf{y} - \\mathbf{1}\\mu - \\mathbf{Z}
+   \\mathbf{g}`` are updated one marker at a time:
    ```math
-   e_{\\mathrm{new}} = e_{\\mathrm{old}} + z_j g_{j,\\mathrm{old}} - z_j g_{j,\\mathrm{new}}
+   \\mathbf{e}_{\\mathrm{new}} = \\mathbf{e}_{\\mathrm{old}} + \\mathbf{z}_j
+       g_{j,\\mathrm{old}} - \\mathbf{z}_j g_{j,\\mathrm{new}}
    ```
    The deterministic starting mean and residuals are checked against the book.
 2. **Data and Result Tables**: Posterior mean SNP effects from all four Bayesian models are
    collected alongside the book's printed values in a SNP `DataFrame` (including marker
-   inclusion probabilities for BayesB and BayesCπ), and the resulting DGVs ``M\\hat{g}`` are
-   added as columns of the bull table so the methods can be compared across reference bulls
-   and selection candidates.
-3. **Behavior of a Monomorphic SNP**: SNP 7 is 0 in all reference bulls (``z_7'z_7 = 0``),
-   so the likelihood carries no information about it. Its variance and inclusion indicator
-   are sampled from their priors, giving an inclusion probability of ``1 - \\pi`` (0.7 in
-   BayesB, ``1 - \\mathrm{E}(\\pi \\mid y)`` in BayesCπ) and a posterior mean effect
-   centered on zero.
+   inclusion probabilities for BayesB and BayesCπ), and the resulting DGVs
+   ``\\mathbf{M}\\hat{\\mathbf{g}}`` are added as columns of the bull table so the methods
+   can be compared across reference bulls and selection candidates.
+3. **Behavior of a Monomorphic SNP**: SNP 7 is 0 in all reference bulls
+   (``\\mathbf{z}_7'\\mathbf{z}_7 = 0``), so the likelihood carries no information about it.
+   Its variance and inclusion indicator are sampled from their priors, giving an inclusion
+   probability of ``1 - \\pi`` (0.7 in BayesB, ``1 - \\mathrm{E}(\\pi \\mid \\mathbf{y})``
+   in BayesCπ) and a posterior mean effect centered on zero.
 
 # Notes on Text Discrepancies
 1. **Initial residual typo**: For bull 1 (animal 13), ``y_1 = 9.0``,

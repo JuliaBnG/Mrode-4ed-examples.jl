@@ -8,20 +8,23 @@ Example 11.1: Fitting SNPs as fixed effects alongside a random polygenic animal 
 A hybrid model fitting major QTL / candidate SNPs as fixed regressions while modeling
 background polygenic variance with a pedigree relationship matrix:
 ```math
-y = Xb + Z_m g + W u + e
+\\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{Z}_m \\mathbf{g} + \\mathbf{W} \\mathbf{u}
+    + \\mathbf{e}
 ```
 where:
--  ``y`` is the vector of Daughter Yield Deviations (DYD) of the 8 reference bulls (bulls 13
-  to 20).
-- ``b`` is the overall fixed mean.
--  ``g`` is the vector of fixed regression effects for the first 3 SNPs (centered genotypes
-  ``Z_m = M - 2p``).
--  ``u`` is the random polygenic animal effect for all 26 bulls, with
-  ``\\mathrm{var}(u) = A \\sigma_a^2``.
-- Both unweighted analysis (``\\mathrm{var}(e) = I \\sigma_e^2``) and weighted analysis
-  (``\\mathrm{var}(e) = \\mathrm{diag}(\\sigma_e^2 / \\mathrm{EDC}_i)``) are evaluated.
-- Direct Genomic Value (DGV) is computed as ``\\mathrm{DGV} = Z_m \\hat{g}``, and
-  Genomic Estimated Breeding Value (GEBV) as ``\\mathrm{GEBV} = \\mathrm{DGV} + \\hat{u}``.
+-  ``\\mathbf{y}`` is the vector of Daughter Yield Deviations (DYD) of the 8 reference bulls
+  (bulls 13 to 20).
+- ``\\mathbf{b}`` is the overall fixed mean.
+-  ``\\mathbf{g}`` is the vector of fixed regression effects for the first 3 SNPs (centered
+  genotypes ``\\mathbf{Z}_m = \\mathbf{M} - 2\\mathbf{p}``).
+-  ``\\mathbf{u}`` is the random polygenic animal effect for all 26 bulls, with
+  ``\\mathrm{var}(\\mathbf{u}) = \\mathbf{A} \\sigma_a^2``.
+- Both unweighted analysis (``\\mathrm{var}(\\mathbf{e}) = \\mathbf{I} \\sigma_e^2``) and
+  weighted analysis (``\\mathrm{var}(\\mathbf{e}) = \\mathrm{diag}(\\sigma_e^2 /
+  \\mathrm{EDC}_i)``) are evaluated.
+- Direct Genomic Value (DGV) is computed as ``\\mathrm{DGV} = \\mathbf{Z}_m
+  \\hat{\\mathbf{g}}``, and Genomic Estimated Breeding Value (GEBV) as ``\\mathrm{GEBV} =
+  \\mathrm{DGV} + \\hat{\\mathbf{u}}``.
 
 # Key Concepts Illustrated
 1. **Tables**: the pedigree, and the genotyped bulls with their DYD and EDC;
@@ -30,14 +33,15 @@ where:
 2. **One MME for both analyses**: the general form
    ```math
    \\begin{bmatrix}
-   X'R^{-1}X & X'R^{-1}W \\\\
-   W'R^{-1}X & W'R^{-1}W + A^{-1}/\\sigma_a^2
+   \\mathbf{X}'\\mathbf{R}^{-1}\\mathbf{X} & \\mathbf{X}'\\mathbf{R}^{-1}\\mathbf{W} \\\\
+   \\mathbf{W}'\\mathbf{R}^{-1}\\mathbf{X} & \\mathbf{W}'\\mathbf{R}^{-1}\\mathbf{W} +
+       \\mathbf{A}^{-1}/\\sigma_a^2
    \\end{bmatrix},
-   \\quad X = [\\mathbf{1}\\ Z_m],
+   \\quad \\mathbf{X} = [\\mathbf{1}\\ \\mathbf{Z}_m],
    ```
-   with ``R^{-1} = I/\\sigma_e^2`` (unweighted) or
-   ``R^{-1} = \\mathrm{diag}(\\mathrm{EDC}_i/\\sigma_e^2)`` (weighted), written out and
-   compared with `mme`.
+   with ``\\mathbf{R}^{-1} = \\mathbf{I}/\\sigma_e^2`` (unweighted) or ``\\mathbf{R}^{-1} =
+   \\mathrm{diag}(\\mathrm{EDC}_i/\\sigma_e^2)`` (weighted), written out and compared with
+   `mme`.
 
 # Returns
 A `Vector{NamedTuple}` with unweighted and weighted results:

@@ -3,10 +3,11 @@
 
 Fit the Breed-of-Origin of Alleles (BOA) MME (Eqn 14.24; Christensen et al., 2014): For each
 breed ``p \\in \\{1, 2\\}``, fits a two-trait random effect (purebred performance
-``u^{(p)}``, crossbred performance ``u_c^{(p)}``) with relationship inverse
-``K^{-1} = (A^{(p)})^{-1}`` (pedigree) or ``(G^{(p)})^{-1}`` (genomic). Purebred-``p``
-records map directly to the animal (``Z_p``), while crossbred records map to
-``\\frac{1}{2}`` times their breed-``p`` parent (``Z_x``).
+``\\mathbf{u}^{(p)}``, crossbred performance ``\\mathbf{u}_c^{(p)}``) with relationship
+inverse ``\\mathbf{K}^{-1} = (\\mathbf{A}^{(p)})^{-1}`` (pedigree) or
+``(\\mathbf{G}^{(p)})^{-1}`` (genomic). Purebred-``p`` records map directly to the animal
+(``\\mathbf{Z}_p``), while crossbred records map to ``\\frac{1}{2}`` times their breed-``p``
+parent (``\\mathbf{Z}_x``).
 """
 function boa(Ks, nulls)
     (; ped, group, herd, y, S1, S2, σ²e, σ²x) = data_14_3()
@@ -50,37 +51,42 @@ genomic) (Mrode & Pocrnic, 2023, Section 14.7; Christensen et al., 2014).
 In terminal two-breed crossbreeding, alleles in crossbred progeny originate from distinct
 purebred lines.
 1.  **Pedigree-based BOA** (Example 14.3): Breed-specific partial relationship matrices
-   ``A^{(1)}`` and ``A^{(2)}`` model the purebred and crossbred additive genetic merit
-   transmitted from each parental breed.
+   ``\\mathbf{A}^{(1)}`` and ``\\mathbf{A}^{(2)}`` model the purebred and crossbred additive
+   genetic merit transmitted from each parental breed.
 2.  **Genomic BOA** (Example 14.4): Crossbred genotypes are phased and alleles assigned to
-   breed of origin. Genomic relationship matrices ``G^{(1)}`` and ``G^{(2)}`` are
-   constructed using breed-specific allele frequencies ``f^{(1)}`` and ``f^{(2)}`` (Eqn
-   14.25).
+   breed of origin. Genomic relationship matrices ``\\mathbf{G}^{(1)}`` and
+   ``\\mathbf{G}^{(2)}`` are constructed using breed-specific allele frequencies ``f^{(1)}``
+   and ``f^{(2)}`` (Eqn 14.25).
 
 # Key Concepts Illustrated
 1. **One table for purebred and crossbred animals**: All 12 animals (4 purebred breed 1,
    4 purebred breed 2, and 4 F1 crossbreds) are kept in `animals` with their breed group,
    herd, and phenotype; the purebred (`u1`, `u2`) and crossbred (`uc1`, `uc2`) breeding
    values from both the pedigree and genomic BOA models are added as columns.
-2. **Heterogeneous residuals and the general ``R^{-1}`` MME**: In a reduced model where
-   crossbred Mendelian sampling is absorbed into the residual, crossbred records have a
-   larger residual variance (``\\sigma_x^2 = 4.75``) than purebred records
-   (``\\sigma_e^2 = 4.0``). We therefore write the MME in the general form
-   ``[X'R^{-1}X\\ X'R^{-1}W;\\ W'R^{-1}X\\ W'R^{-1}W + \\Sigma]``, with
-   ``W = [Z_1\\ Z_{x1}\\ Z_2\\ Z_{x2}]`` (where ``Z_{xp}`` has ``1/2`` in the column of the
-   crossbred's breed-``p`` parent) and ``\\Sigma = \\mathrm{blockdiag}(S_1^{-1} \\otimes
-   K_1^{-1},\\, S_2^{-1} \\otimes K_2^{-1})``, and verify it against `mme`.
-3. **Genomic breed-of-origin matrix ``G^{(p)}``** (Eqn 14.25): Built from centred purebred
-   genotypes ``Z_p = M_p - 2f_p'`` and phased crossbred breed-``p`` alleles
-   ``W_p = Q_p - f_p'`` as ``G^{(p)} = [Z_p;\\ W_p][Z_p;\\ W_p]' / 2\\sum f_j(1 - f_j)``.
+2. **Heterogeneous residuals and the general ``\\mathbf{R}^{-1}`` MME**: In a reduced model
+   where crossbred Mendelian sampling is absorbed into the residual, crossbred records have
+   a larger residual variance (``\\sigma_x^2 = 4.75``) than purebred records (``\\sigma_e^2
+   = 4.0``). We therefore write the MME in the general form
+   ``[\\mathbf{X}'\\mathbf{R}^{-1}\\mathbf{X}\\ \\mathbf{X}'\\mathbf{R}^{-1}\\mathbf{W};\\
+   \\mathbf{W}'\\mathbf{R}^{-1}\\mathbf{X}\\ \\mathbf{W}'\\mathbf{R}^{-1}\\mathbf{W} +
+   \\boldsymbol{\\Sigma}]``, with ``\\mathbf{W} = [\\mathbf{Z}_1\\ \\mathbf{Z}_{x1}\\
+   \\mathbf{Z}_2\\ \\mathbf{Z}_{x2}]`` (where ``\\mathbf{Z}_{xp}`` has ``1/2`` in the column
+   of the crossbred's breed-``p`` parent) and ``\\boldsymbol{\\Sigma} =
+   \\mathrm{blockdiag}(\\mathbf{S}_1^{-1} \\otimes \\mathbf{K}_1^{-1},\\, \\mathbf{S}_2^{-1}
+   \\otimes \\mathbf{K}_2^{-1})``, and verify it against `mme`.
+3. **Genomic breed-of-origin matrix ``\\mathbf{G}^{(p)}``** (Eqn 14.25): Built from centred
+   purebred genotypes ``\\mathbf{Z}_p = \\mathbf{M}_p - 2\\mathbf{f}_p'`` and phased
+   crossbred breed-``p`` alleles ``\\mathbf{W}_p = \\mathbf{Q}_p - \\mathbf{f}_p'`` as
+   ``\\mathbf{G}^{(p)} = [\\mathbf{Z}_p;\\ \\mathbf{W}_p][\\mathbf{Z}_p;\\ \\mathbf{W}_p]' /
+   2\\sum f_j(1 - f_j)``.
 
 # Notes on Text Discrepancies
 1. Example 14.3: Solutions agree with Table 14.5 within 0.005. The code here yields exact
    symmetry for exchangeable founders (e.g. ``\\pm 0.057`` for animals 1 and 2), whereas the
    book has a slight rounding asymmetry (``-0.060``, ``0.055``).
-2. Example 14.4: The ``G^{(1)}`` matrix printed in the book does not match Eqn 14.25 (prints
-   ``g_{11} = 1.815`` instead of ``0.607``), but Table 14.9 follows Eqn 14.25 exactly and is
-   reproduced here.
+2. Example 14.4: The ``\\mathbf{G}^{(1)}`` matrix printed in the book does not match Eqn
+   14.25 (prints ``g_{11} = 1.815`` instead of ``0.607``), but Table 14.9 follows Eqn 14.25
+   exactly and is reproduced here.
 
 # Returns
 A `NamedTuple` with fields:

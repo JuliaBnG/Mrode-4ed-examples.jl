@@ -10,58 +10,68 @@ When ancestors have unknown parents, genetic groups can account for different
 selection histories or genetic levels among base animals.
 The explicit model with genetic groups is:
 ```math
-y = Xb + ZQg + Za + e
+\\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{Z}\\mathbf{Q}\\mathbf{g} +
+    \\mathbf{Z}\\mathbf{a} + \\mathbf{e}
 ```
 where:
-- ``g`` is the vector of fixed genetic group effects.
-- ``Q`` is the matrix of expected group contributions to individual animals,
-  computed recursively as ``Q = (I - P)^{-1} P_Q``.
-- The total genetic merit (EBV including genetic group) is ``a^* = Qg + a``.
+- ``\\mathbf{g}`` is the vector of fixed genetic group effects.
+- ``\\mathbf{Q}`` is the matrix of expected group contributions to individual animals,
+  computed recursively as ``\\mathbf{Q} = (\\mathbf{I} - \\mathbf{P})^{-1} \\mathbf{P}_Q``.
+- The total genetic merit (EBV including genetic group) is ``\\mathbf{a}^* =
+  \\mathbf{Q}\\mathbf{g} + \\mathbf{a}``.
 
 # Quaas–Pollak (QP) Transformation
-Instead of adding explicit ``ZQg`` columns to the design matrix, the QP
-transformation defines a modified inverse relationship matrix ``A^{*-1}`` (`ainv_upg`),
-augmenting the equations directly by genetic groups:
+Instead of adding explicit ``\\mathbf{Z}\\mathbf{Q}\\mathbf{g}`` columns to the design
+matrix, the QP transformation defines a modified inverse relationship matrix
+``\\mathbf{A}^{*-1}`` (`ainv_upg`), augmenting the equations directly by genetic groups:
 ```math
-A^{*-1} = \\begin{bmatrix} I \\\\ -Q' \\end{bmatrix} A^{-1} \\begin{bmatrix} I & -Q
+\\mathbf{A}^{*-1} = \\begin{bmatrix} \\mathbf{I} \\\\ -\\mathbf{Q}' \\end{bmatrix}
+    \\mathbf{A}^{-1} \\begin{bmatrix} \\mathbf{I} & -\\mathbf{Q}
     \\end{bmatrix}
-= \\begin{bmatrix} A^{-1} & -A^{-1}Q \\\\ -Q'A^{-1} & Q'A^{-1}Q \\end{bmatrix}
+= \\begin{bmatrix} \\mathbf{A}^{-1} & -\\mathbf{A}^{-1}\\mathbf{Q} \\\\
+    -\\mathbf{Q}'\\mathbf{A}^{-1} & \\mathbf{Q}'\\mathbf{A}^{-1}\\mathbf{Q} \\end{bmatrix}
 ```
 The MME, with ``\\lambda = \\sigma_e^2/\\sigma_a^2``, are then
 ```math
 \\begin{bmatrix}
-X'X & X'Z & 0 \\\\
-Z'X & Z'Z + \\lambda A^{-1} & -\\lambda A^{-1}Q \\\\
-0 & -\\lambda Q'A^{-1} & \\lambda Q'A^{-1}Q
+\\mathbf{X}'\\mathbf{X} & \\mathbf{X}'\\mathbf{Z} & 0 \\\\
+\\mathbf{Z}'\\mathbf{X} & \\mathbf{Z}'\\mathbf{Z} + \\lambda \\mathbf{A}^{-1} & -\\lambda
+    \\mathbf{A}^{-1}\\mathbf{Q} \\\\
+0 & -\\lambda \\mathbf{Q}'\\mathbf{A}^{-1} & \\lambda
+    \\mathbf{Q}'\\mathbf{A}^{-1}\\mathbf{Q}
 \\end{bmatrix}
-\\begin{bmatrix}\\hat{b} \\\\ \\hat{a}^* \\\\ \\hat{g}\\end{bmatrix} =
-\\begin{bmatrix}X'y \\\\ Z'y \\\\ 0\\end{bmatrix},
+\\begin{bmatrix}\\hat{\\mathbf{b}} \\\\ \\hat{\\mathbf{a}}^* \\\\
+    \\hat{\\mathbf{g}}\\end{bmatrix} =
+\\begin{bmatrix}\\mathbf{X}'\\mathbf{y} \\\\ \\mathbf{Z}'\\mathbf{y} \\\\ 0\\end{bmatrix},
 ```
-which yield ``\\hat{g}`` and ``\\hat{a}^*`` directly without explicit ``Q``
-multiplications in the design matrix.
+which yield ``\\hat{\\mathbf{g}}`` and ``\\hat{\\mathbf{a}}^*`` directly without explicit
+``\\mathbf{Q}`` multiplications in the design matrix.
 
 # Key Concepts Illustrated
 1. **Same data as Example 4.1**, in one `DataFrame`, with each unknown parent
    replaced by its group code: ``-1`` for unknown sires (group 1) and ``-2``
    for unknown dams (group 2). `ainv_upg(ped)` appends the groups as
    equations 9 and 10.
-2. **``A^{*-1}`` from its blocks**: built explicitly from ``A^{-1}`` (groups
-   treated as unknown parents) and ``Q``, and compared with `ainv_upg`.
+2. **``\\mathbf{A}^{*-1}`` from its blocks**: built explicitly from ``\\mathbf{A}^{-1}``
+   (groups treated as unknown parents) and ``\\mathbf{Q}``, and compared with `ainv_upg`.
 3. **MME**, written out explicitly and compared with `mme`. The sex and group
-   effects are confounded (each row of ``Q`` sums to 1), so group 1 is
+   effects are confounded (each row of ``\\mathbf{Q}`` sums to 1), so group 1 is
    constrained to zero.
-4. **Equivalence**: ``\\hat{a}^* = \\hat{a} + Q\\hat{g}`` from the explicit
-   group model ``y = Xb + ZQg + Za + e``.
+4. **Equivalence**: ``\\hat{\\mathbf{a}}^* = \\hat{\\mathbf{a}} +
+   \\mathbf{Q}\\hat{\\mathbf{g}}`` from the explicit group model ``\\mathbf{y} =
+   \\mathbf{X}\\mathbf{b} + \\mathbf{Z}\\mathbf{Q}\\mathbf{g} + \\mathbf{Z}\\mathbf{a} +
+   \\mathbf{e}``.
 
 # Returns
 A `NamedTuple` with fields:
-- `ped`: The data with the group contributions `Q1`, `Q2`, and the solutions
-  `astar` (``\\hat{a}^*``), `a` (``\\hat{a}`` of the explicit group model) and
+- `ped`: The data with the group contributions `Q1`, `Q2`, and the solutions `astar`
+  (``\\hat{\\mathbf{a}}^*``), `a` (``\\hat{\\mathbf{a}}`` of the explicit group model) and
   `a0_Qg` (the `astar` field below) added.
-- `groups`: Table of the groups with their solutions ``\\hat{g}``.
+- `groups`: Table of the groups with their solutions ``\\hat{\\mathbf{g}}``.
 - `x`: Solution vector from the QP-transformed MME (group 1 constrained to 0).
-- `astar`: ``\\hat{a} + Q\\hat{g}`` with ``\\hat{a}`` from the model without groups
-  (Example 4.1), to compare with the QP solutions ``\\hat{a}^*``.
+- `astar`: ``\\hat{\\mathbf{a}} + \\mathbf{Q}\\hat{\\mathbf{g}}`` with
+  ``\\hat{\\mathbf{a}}`` from the model without groups (Example 4.1), to compare with the QP
+  solutions ``\\hat{\\mathbf{a}}^*``.
 - `Q`: Matrix of genetic group contributions.
 """
 function ex_04_4()

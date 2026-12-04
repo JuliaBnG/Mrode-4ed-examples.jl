@@ -6,31 +6,34 @@ Example 12.1: Single-step GBLUP (ssGBLUP)
 
 # Model Formulation
 Single-step GBLUP integrates genotyped animals and ungenotyped relatives into a single
-evaluation by replacing the pedigree relationship matrix ``A`` with the joint
-pedigree–genomic relationship matrix ``H``:
+evaluation by replacing the pedigree relationship matrix ``\\mathbf{A}`` with the joint
+pedigree–genomic relationship matrix ``\\mathbf{H}``:
 ```math
-y = Xb + W a + e
+\\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{W} \\mathbf{a} + \\mathbf{e}
 ```
-where ``\\mathrm{var}(a) = H \\sigma_a^2``.
-The inverse ``H^{-1}`` is computed directly without inverting the full ``H`` matrix:
+where ``\\mathrm{var}(\\mathbf{a}) = \\mathbf{H} \\sigma_a^2``. The inverse
+``\\mathbf{H}^{-1}`` is computed directly without inverting the full ``\\mathbf{H}`` matrix:
 ```math
-H^{-1} = A^{-1} + \\begin{bmatrix} 0 & 0 \\\\ 0 & G_t^{-1} - A_{22}^{-1} \\end{bmatrix}
+\\mathbf{H}^{-1} = \\mathbf{A}^{-1} + \\begin{bmatrix} 0 & 0 \\\\ 0 & \\mathbf{G}_t^{-1} -
+    \\mathbf{A}_{22}^{-1} \\end{bmatrix}
 ```
 where:
--  ``A_{22}`` is the pedigree relationship matrix for genotyped animals (computed using
-  Colleau's algorithm).
-- Blending: ``G_b = 0.95 G + 0.05 A_{22}`` to guarantee non-singularity.
--  Tuning (Chen et al., 2011): ``G_t = a + b G_b`` matches the mean diagonal and
-  off-diagonal elements of ``G_b`` to ``A_{22}``, ensuring compatibility with the base
-  population of ``A``.
-- ``hinv(ped, Gt, id)`` builds ``H^{-1}`` directly.
+-  ``\\mathbf{A}_{22}`` is the pedigree relationship matrix for genotyped animals (computed
+  using Colleau's algorithm).
+- Blending: ``\\mathbf{G}_b = 0.95 \\mathbf{G} + 0.05 \\mathbf{A}_{22}`` to guarantee
+  non-singularity.
+-  Tuning (Chen et al., 2011): ``\\mathbf{G}_t = a + b \\mathbf{G}_b`` matches the mean
+  diagonal and off-diagonal elements of ``\\mathbf{G}_b`` to ``\\mathbf{A}_{22}``, ensuring
+  compatibility with the base population of ``\\mathbf{A}``.
+- ``hinv(ped, Gt, id)`` builds ``\\mathbf{H}^{-1}`` directly.
 
 # Key Concepts Illustrated
-1. **Tuning, ``H^{-1}`` and the MME written out**: ``a, b`` from the 2 × 2 system
+1. **Tuning, ``\\mathbf{H}^{-1}`` and the MME written out**: ``a, b`` from the 2 × 2 system
    matching mean diagonal and off-diagonal elements (compared with `tune_grm`);
-   ``H^{-1}`` as ``A^{-1}`` plus ``G_t^{-1} - A_{22}^{-1}`` in the genotyped block
-   (compared with `hinv`); ``[X'X\\ X'W;\\ W'X\\ W'W + \\lambda H^{-1}]`` (compared
-   with `mme`).
+   ``\\mathbf{H}^{-1}`` as ``\\mathbf{A}^{-1}`` plus ``\\mathbf{G}_t^{-1} -
+   \\mathbf{A}_{22}^{-1}`` in the genotyped block (compared with `hinv`);
+   ``[\\mathbf{X}'\\mathbf{X}\\ \\mathbf{X}'\\mathbf{W};\\ \\mathbf{W}'\\mathbf{X}\\
+   \\mathbf{W}'\\mathbf{W} + \\lambda \\mathbf{H}^{-1}]`` (compared with `mme`).
 2. **Tables**: ssGBLUP and pedigree-BLUP solutions of all 26 animals as columns
    of the pedigree. The candidates 22–26 are paternal half-sibs (sire 14) with
    ungenotyped dams without information: pedigree BLUP gives them all the same
@@ -39,7 +42,7 @@ where:
 # Returns
 A `NamedTuple` with fields:
 - `Gt`: Tuned genomic relationship matrix.
-- `Hi`: Single-step inverse relationship matrix ``H^{-1}``.
+- `Hi`: Single-step inverse relationship matrix ``\\mathbf{H}^{-1}``.
 - `x`: Vector of ssGBLUP solutions for the mean and all 26 animals.
 - `ped`: The pedigree with `genotyped`, `ssgblup` and `pblup` added.
 """

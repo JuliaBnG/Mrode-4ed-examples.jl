@@ -7,10 +7,10 @@ Section 17.7; Patterson & Thompson, 1971; Gilmour et al., 1995).
 
 # Model Formulation
 For the univariate animal model ``\\mathbf{y} = \\mathbf{X}\\mathbf{b} +
-\\mathbf{Z}\\mathbf{a} + \\mathbf{e}`` with ``\\mathbf{a} \\sim N(0, \\mathbf{A}
-\\sigma_a^2)``, ``\\mathbf{e} \\sim N(0, \\mathbf{I} \\sigma_e^2)``, and phenotypic
-covariance ``\\mathbf{V} = \\mathbf{Z}\\mathbf{A}\\mathbf{Z}' \\sigma_a^2 + \\mathbf{I}
-\\sigma_e^2``, the restricted log-likelihood (up to an additive constant) is:
+\\mathbf{Z}\\mathbf{a} + \\mathbf{e}`` with ``\\mathbf{a} \\sim N(\\mathbf{0}, \\mathbf{A}
+\\sigma_a^2)``, ``\\mathbf{e} \\sim N(\\mathbf{0}, \\mathbf{I} \\sigma_e^2)``, and
+phenotypic covariance ``\\mathbf{V} = \\mathbf{Z}\\mathbf{A}\\mathbf{Z}' \\sigma_a^2 +
+\\mathbf{I} \\sigma_e^2``, the restricted log-likelihood (up to an additive constant) is:
 ```math
 \\log L_R = -\\frac{1}{2} \\left( \\log |\\mathbf{C}| + \\log |\\mathbf{A}| + N \\log
     \\sigma_e^2 + q \\log

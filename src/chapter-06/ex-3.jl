@@ -9,10 +9,12 @@ Lactation fat yields in parities 1 and 2 are analyzed as two distinct, correlate
 Unlike Example 6.1, the fixed effects design matrices differ across traits:
 ```math
 \\begin{bmatrix} \\mathbf{y}_1 \\\\ \\mathbf{y}_2 \\end{bmatrix} =
-\\begin{bmatrix} \\mathbf{X}_1 & 0 \\\\ 0 & \\mathbf{X}_2 \\end{bmatrix} \\begin{bmatrix}
+\\begin{bmatrix} \\mathbf{X}_1 & \\mathbf{0} \\\\ \\mathbf{0} & \\mathbf{X}_2
+    \\end{bmatrix} \\begin{bmatrix}
     \\mathbf{b}_1 \\\\ \\mathbf{b}_2
     \\end{bmatrix} +
-\\begin{bmatrix} \\mathbf{Z}_1 & 0 \\\\ 0 & \\mathbf{Z}_2 \\end{bmatrix} \\begin{bmatrix}
+\\begin{bmatrix} \\mathbf{Z}_1 & \\mathbf{0} \\\\ \\mathbf{0} & \\mathbf{Z}_2
+    \\end{bmatrix} \\begin{bmatrix}
     \\mathbf{a}_1 \\\\ \\mathbf{a}_2
     \\end{bmatrix} +
 \\begin{bmatrix} \\mathbf{e}_1 \\\\ \\mathbf{e}_2 \\end{bmatrix}
@@ -39,7 +41,8 @@ where:
    \\mathbf{Z}_b' \\mathbf{R}^{-1} \\mathbf{X}_b & \\mathbf{Z}_b' \\mathbf{R}^{-1}
        \\mathbf{Z}_b + \\mathbf{G}_0^{-1} \\otimes \\mathbf{A}^{-1}
    \\end{bmatrix},
-   \\quad \\mathbf{X}_b = \\begin{bmatrix} \\mathbf{X}_1 & 0 \\\\ 0 & \\mathbf{X}_2
+   \\quad \\mathbf{X}_b = \\begin{bmatrix} \\mathbf{X}_1 & \\mathbf{0} \\\\ \\mathbf{0} &
+       \\mathbf{X}_2
        \\end{bmatrix},
    \\quad \\mathbf{Z}_b = \\mathbf{I}_2 \\otimes \\mathbf{Z},
    \\quad \\mathbf{R}^{-1} = \\mathbf{R}_0^{-1} \\otimes \\mathbf{I},

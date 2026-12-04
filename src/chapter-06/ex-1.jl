@@ -21,10 +21,12 @@ For two traits measured on the same individuals (weaning gain WWG and post-weani
 PWG):
 ```math
 \\begin{bmatrix} \\mathbf{y}_1 \\\\ \\mathbf{y}_2 \\end{bmatrix} =
-\\begin{bmatrix} \\mathbf{X}_1 & 0 \\\\ 0 & \\mathbf{X}_2 \\end{bmatrix} \\begin{bmatrix}
+\\begin{bmatrix} \\mathbf{X}_1 & \\mathbf{0} \\\\ \\mathbf{0} & \\mathbf{X}_2
+    \\end{bmatrix} \\begin{bmatrix}
     \\mathbf{b}_1 \\\\ \\mathbf{b}_2
     \\end{bmatrix} +
-\\begin{bmatrix} \\mathbf{Z}_1 & 0 \\\\ 0 & \\mathbf{Z}_2 \\end{bmatrix} \\begin{bmatrix}
+\\begin{bmatrix} \\mathbf{Z}_1 & \\mathbf{0} \\\\ \\mathbf{0} & \\mathbf{Z}_2
+    \\end{bmatrix} \\begin{bmatrix}
     \\mathbf{a}_1 \\\\ \\mathbf{a}_2
     \\end{bmatrix} +
 \\begin{bmatrix} \\mathbf{e}_1 \\\\ \\mathbf{e}_2 \\end{bmatrix}

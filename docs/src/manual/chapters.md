@@ -300,9 +300,9 @@ effects, haplotype models, the Bayesian alphabet, and multi-trait GBLUP:
 
 - **[`ex_11_1`](@ref) (Sections 11.2–11.3)**: Fitting the first 3 SNPs
   as fixed regressions alongside a random polygenic effect ($\mathbf{u}
-  \sim N(0, \mathbf{A}\sigma_a^2)$), both unweighted and weighted by
-  each bull's Effective Daughter Contribution ($\mathrm{EDC}$). Both
-  analyses share the same general-form MME
+  \sim N(\mathbf{0}, \mathbf{A}\sigma_a^2)$), both unweighted and
+  weighted by each bull's Effective Daughter Contribution
+  ($\mathrm{EDC}$). Both analyses share the same general-form MME
   $[\mathbf{X}'\mathbf{R}^{-1}\mathbf{X}\
   \mathbf{X}'\mathbf{R}^{-1}\mathbf{W};\
   \mathbf{W}'\mathbf{R}^{-1}\mathbf{X}\
@@ -354,7 +354,7 @@ effects, haplotype models, the Bayesian alphabet, and multi-trait GBLUP:
   \mathbf{W}'\mathbf{M}]$ and compare with `base_allele_frequencies` and
   the GLS estimator.
 - **[`ex_11_7`](@ref) (Section 11.5)**: Genomic evaluation with a
-  residual polygenic effect ($\mathbf{u} \sim N(0,
+  residual polygenic effect ($\mathbf{u} \sim N(\mathbf{0},
   \mathbf{A}\sigma_u^2)$ accounting for $10\%$ of $\sigma_a^2$). We
   write both the SNP-BLUP + polygenic model (Eqn 11.14, $\mathbf{T} =
   [\mathbf{X}\ \mathbf{W}\ \mathbf{Z}_r]$) and the GBLUP + polygenic
@@ -407,7 +407,8 @@ for large genotyped populations (APY):
   a + b\mathbf{G}_b$ to $\mathbf{A}_{22}$ (checked against `tune_grm`).
   We then build the single-step inverse
   ```math
-  \mathbf{H}^{-1} = \mathbf{A}^{-1} + \begin{bmatrix} 0 & 0 \\ 0 &
+  \mathbf{H}^{-1} = \mathbf{A}^{-1} + \begin{bmatrix} \mathbf{0} &
+      \mathbf{0} \\ \mathbf{0} &
       \mathbf{G}_t^{-1} - \mathbf{A}_{22}^{-1} \end{bmatrix}
   ```
   explicitly by adding $\mathbf{G}_t^{-1} - \mathbf{A}_{22}^{-1}$ to the

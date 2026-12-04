@@ -34,15 +34,16 @@ matrix, the QP transformation defines a modified inverse relationship matrix
 The MME, with ``\\lambda = \\sigma_e^2/\\sigma_a^2``, are then
 ```math
 \\begin{bmatrix}
-\\mathbf{X}'\\mathbf{X} & \\mathbf{X}'\\mathbf{Z} & 0 \\\\
+\\mathbf{X}'\\mathbf{X} & \\mathbf{X}'\\mathbf{Z} & \\mathbf{0} \\\\
 \\mathbf{Z}'\\mathbf{X} & \\mathbf{Z}'\\mathbf{Z} + \\lambda \\mathbf{A}^{-1} & -\\lambda
     \\mathbf{A}^{-1}\\mathbf{Q} \\\\
-0 & -\\lambda \\mathbf{Q}'\\mathbf{A}^{-1} & \\lambda
+\\mathbf{0} & -\\lambda \\mathbf{Q}'\\mathbf{A}^{-1} & \\lambda
     \\mathbf{Q}'\\mathbf{A}^{-1}\\mathbf{Q}
 \\end{bmatrix}
 \\begin{bmatrix}\\hat{\\mathbf{b}} \\\\ \\hat{\\mathbf{a}}^* \\\\
     \\hat{\\mathbf{g}}\\end{bmatrix} =
-\\begin{bmatrix}\\mathbf{X}'\\mathbf{y} \\\\ \\mathbf{Z}'\\mathbf{y} \\\\ 0\\end{bmatrix},
+\\begin{bmatrix}\\mathbf{X}'\\mathbf{y} \\\\ \\mathbf{Z}'\\mathbf{y} \\\\
+    \\mathbf{0}\\end{bmatrix},
 ```
 which yield ``\\hat{\\mathbf{g}}`` and ``\\hat{\\mathbf{a}}^*`` directly without explicit
 ``\\mathbf{Q}`` multiplications in the design matrix.

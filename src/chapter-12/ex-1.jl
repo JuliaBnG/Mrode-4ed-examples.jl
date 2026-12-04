@@ -14,7 +14,8 @@ pedigree–genomic relationship matrix ``\\mathbf{H}``:
 where ``\\mathrm{var}(\\mathbf{a}) = \\mathbf{H} \\sigma_a^2``. The inverse
 ``\\mathbf{H}^{-1}`` is computed directly without inverting the full ``\\mathbf{H}`` matrix:
 ```math
-\\mathbf{H}^{-1} = \\mathbf{A}^{-1} + \\begin{bmatrix} 0 & 0 \\\\ 0 & \\mathbf{G}_t^{-1} -
+\\mathbf{H}^{-1} = \\mathbf{A}^{-1} + \\begin{bmatrix} \\mathbf{0} & \\mathbf{0} \\\\
+    \\mathbf{0} & \\mathbf{G}_t^{-1} -
     \\mathbf{A}_{22}^{-1} \\end{bmatrix}
 ```
 where:

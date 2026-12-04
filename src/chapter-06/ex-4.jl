@@ -28,11 +28,14 @@ while the genetic covariance is non-zero:
    the MME are
    ```math
    \\begin{bmatrix}
-   \\mathbf{X}_1' r^{11} \\mathbf{X}_1 & 0 & \\mathbf{X}_1' r^{11} \\mathbf{Z}_1 & 0 \\\\
-   0 & \\mathbf{X}_2' r^{22} \\mathbf{X}_2 & 0 & \\mathbf{X}_2' r^{22} \\mathbf{Z}_2 \\\\
-   \\mathbf{Z}_1' r^{11} \\mathbf{X}_1 & 0 & \\mathbf{Z}_1' r^{11} \\mathbf{Z}_1 +
+   \\mathbf{X}_1' r^{11} \\mathbf{X}_1 & \\mathbf{0} & \\mathbf{X}_1' r^{11} \\mathbf{Z}_1
+       & \\mathbf{0} \\\\
+   \\mathbf{0} & \\mathbf{X}_2' r^{22} \\mathbf{X}_2 & \\mathbf{0} & \\mathbf{X}_2' r^{22}
+       \\mathbf{Z}_2 \\\\
+   \\mathbf{Z}_1' r^{11} \\mathbf{X}_1 & \\mathbf{0} & \\mathbf{Z}_1' r^{11} \\mathbf{Z}_1 +
        \\mathbf{A}^{-1} g^{11} & \\mathbf{A}^{-1} g^{12} \\\\
-   0 & \\mathbf{Z}_2' r^{22} \\mathbf{X}_2 & \\mathbf{A}^{-1} g^{21} & \\mathbf{Z}_2'
+   \\mathbf{0} & \\mathbf{Z}_2' r^{22} \\mathbf{X}_2 & \\mathbf{A}^{-1} g^{21} &
+       \\mathbf{Z}_2'
        r^{22} \\mathbf{Z}_2 + \\mathbf{A}^{-1} g^{22}
    \\end{bmatrix},
    ```

@@ -45,7 +45,7 @@ Examples 13.3 & 13.4: Genomic additive and dominance models and inbreeding depre
    - ``\\mathbf{D}`` is the genomic dominance relationship matrix (Vitezica et al., 2013):
      under Hardy–Weinberg equilibrium the dominance coding is orthogonal to the additive
      coding, so the additive and dominance variances are separable and
-     ``\\mathrm{cov}(\\mathbf{a}_g, \\mathbf{d}_g) = 0``.
+     ``\\mathrm{cov}(\\mathbf{a}_g, \\mathbf{d}_g) = \\mathbf{0}``.
 2.  **Inbreeding Depression Covariate** (Example 13.4): Adds the individual genomic
    inbreeding coefficient ``f_i = 1 - \\mathrm{het}_i / m`` as a covariate to account for
    directional dominance (inbreeding depression):

@@ -17,8 +17,8 @@ difficulty, ``w \\in \\{0, 1\\}`` governed by an underlying continuous liability
 \\end{aligned}
 ```
 with sire transmitting abilities ``\\mathbf{u} = [\\mathbf{u}_1';\\ \\mathbf{u}_2']' \\sim
-N(0, \\mathbf{G}_0 \\otimes \\mathbf{A})`` and residuals ``\\mathbf{e} \\sim N(0,
-\\mathbf{R}_0 \\otimes \\mathbf{I})``, where:
+N(\\mathbf{0}, \\mathbf{G}_0 \\otimes \\mathbf{A})`` and residuals ``\\mathbf{e} \\sim
+N(\\mathbf{0}, \\mathbf{R}_0 \\otimes \\mathbf{I})``, where:
 ```math
 \\mathbf{G}_0 = \\begin{bmatrix} \\sigma_{u_1}^2 & \\sigma_{u_{12}} \\\\ \\sigma_{u_{12}} &
     \\sigma_{u_2}^2 \\end{bmatrix}, \\quad

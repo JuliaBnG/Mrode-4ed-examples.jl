@@ -78,7 +78,7 @@ right-hand side ``r`` (in the ``\\lambda = \\sigma_e^2/\\sigma_a^2`` form):
 # Key Concepts Illustrated
 1. **Round 1 written out as a single-site loop**: Using the 8-animal data table of
    [`ex_04_1`](@ref), we write out one full sweep of single-site updates from
-   ``\\boldsymbol{\\theta} = 0`` using the textbook's 10 standard normal deviates
+   ``\\boldsymbol{\\theta} = \\mathbf{0}`` using the textbook's 10 standard normal deviates
    (`FixedNormals`) and verify that it matches `gibbs_sweep!` and the book's Round 1
    numbers.
 2. **Convergence of posterior means to BLUP when variances are fixed**: Running 8

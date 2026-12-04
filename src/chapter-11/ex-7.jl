@@ -11,16 +11,16 @@ a residual polygenic effect ``\\mathbf{u}`` is included alongside genomic effect
 \\mathbf{a} = \\mathbf{u} + \\mathbf{a}_g
 ```
 where:
--  ``\\mathbf{u} \\sim N(0, \\mathbf{A} \\sigma_u^2)`` is the residual polygenic effect
-  (here 10% of ``\\sigma_a^2``: ``\\sigma_u^2 = 0.1 \\sigma_a^2``).
+-  ``\\mathbf{u} \\sim N(\\mathbf{0}, \\mathbf{A} \\sigma_u^2)`` is the residual polygenic
+  effect (here 10% of ``\\sigma_a^2``: ``\\sigma_u^2 = 0.1 \\sigma_a^2``).
 -  ``\\mathbf{a}_g`` is the genomic component (here 90% of ``\\sigma_a^2``:
   ``\\sigma_g^2 = 0.9 \\sigma_a^2``).
 - Two equivalent models are formulated:
   1.  **SNP-BLUP + Polygenic** (Eqn 11.14): Fits random SNP effects ``\\mathbf{g}`` and
      random animal effect ``\\mathbf{u}``.
   2.  **GBLUP + Polygenic** (Eqn 11.16): Fits two random animal effects (``\\mathbf{u} \\sim
-     N(0, \\mathbf{A} \\sigma_u^2)`` and ``\\mathbf{a}_g \\sim N(0, \\mathbf{G}
-     \\sigma_g^2)``).
+     N(\\mathbf{0}, \\mathbf{A} \\sigma_u^2)`` and ``\\mathbf{a}_g \\sim N(\\mathbf{0},
+     \\mathbf{G} \\sigma_g^2)``).
 
 # Key Concepts Illustrated
 1. **Two genetic effects per record**: a polygenic effect through ``\\mathbf{W}`` with

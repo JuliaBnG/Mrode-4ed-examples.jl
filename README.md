@@ -65,7 +65,7 @@ Its dependencies, including `Breeding` (≥ 0.1.6) and
 ```julia
 using Mrode4edExamples
 
-list_examples()                     # print the catalogue
+list_examples()                     # the catalogue, as a DataFrame
 ex_04_1()                           # run one example: prints, checks, returns results
 run_examples(11)                    # run all examples of chapter 11
 run_examples([:ex_12_1, :ex_12_2])  # run selected examples

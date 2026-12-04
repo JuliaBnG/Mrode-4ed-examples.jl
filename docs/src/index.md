@@ -93,7 +93,8 @@ res.a
 To browse the catalogue or run chapters in batch:
 
 ```julia
-# List all 42 examples with their chapter and title
+# The catalogue of all 42 examples as a DataFrame
+# (name, chapter, file, title)
 list_examples()
 
 # Run all examples in Chapter 11

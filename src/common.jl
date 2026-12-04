@@ -39,15 +39,14 @@ show_table(df::DataFrame; digits = 3) = println(
 )
 
 """
-    list_examples([io])
+    list_examples() -> DataFrame
 
-Print the catalogue of examples: function, chapter and title.
+The catalogue of examples, one row per example, with columns `name`
+(the function, e.g. `:ex_04_1`), `chapter`, `file` (relative to `src/`)
+and `title`. Filter it like any other table, e.g.
+`filter(:chapter => ==(11), list_examples())`.
 """
-function list_examples(io::IO = stdout)
-    for e in EXAMPLES
-        @printf(io, "%-10s ch %2d  %s\n", e.name, e.chapter, e.title)
-    end
-end
+list_examples() = DataFrame(EXAMPLES)
 
 _select(::Colon) = EXAMPLES
 _select(ch::Integer) = filter(e -> e.chapter == ch, EXAMPLES)

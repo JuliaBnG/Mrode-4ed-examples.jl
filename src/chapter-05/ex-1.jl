@@ -7,16 +7,20 @@ Example 5.1: Repeatability model for dairy cattle fat yield and daughter yield d
 # Model Formulation
 For traits with repeated records per individual (e.g., lactations in dairy cattle):
 ```math
-y = Xb + Za + Wpe + e
+\\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{Z}\\mathbf{a} + \\mathbf{W}\\mathbf{pe} +
+    \\mathbf{e}
 ```
 where:
-- ``y`` is the vector of 10 lactation fat yield records (cows 4 to 8, parities 1 and 2).
-- ``b`` is the vector of fixed herd-year-season (HYS 1 to 4) and parity (1 and 2) effects.
-- ``a`` is the vector of random animal additive genetic effects (breeding values),
-  with ``\\mathrm{var}(a) = A \\sigma_a^2``.
--  ``pe`` is the vector of permanent environmental effects for cows with records (cows 4 to
-  8), with ``\\mathrm{var}(pe) = I \\sigma_{pe}^2``.
-- ``e`` is the temporary environmental error, with ``\\mathrm{var}(e) = I \\sigma_e^2``.
+- ``\\mathbf{y}`` is the vector of 10 lactation fat yield records (cows 4 to 8, parities 1
+  and 2).
+- ``\\mathbf{b}`` is the vector of fixed herd-year-season (HYS 1 to 4) and parity (1 and 2)
+  effects.
+- ``\\mathbf{a}`` is the vector of random animal additive genetic effects (breeding values),
+  with ``\\mathrm{var}(\\mathbf{a}) = \\mathbf{A} \\sigma_a^2``.
+-  ``\\mathbf{pe}`` is the vector of permanent environmental effects for cows with records
+  (cows 4 to 8), with ``\\mathrm{var}(\\mathbf{pe}) = \\mathbf{I} \\sigma_{pe}^2``.
+- ``\\mathbf{e}`` is the temporary environmental error, with ``\\mathrm{var}(\\mathbf{e}) =
+  \\mathbf{I} \\sigma_e^2``.
 -  Variance components: ``\\sigma_a^2 = 20.0``, ``\\sigma_{pe}^2 = 12.0``,
   ``\\sigma_e^2 = 28.0``. Total phenotypic variance ``\\sigma_P^2 = 60.0``; Repeatability
   ``r = (\\sigma_a^2 + \\sigma_{pe}^2) / \\sigma_P^2 = (20 + 12)/60 = 0.533``.
@@ -26,28 +30,32 @@ where:
    lactation. Per-cow quantities come from `groupby`/`combine` on `rec` and
    are joined onto `ped`; all animal-level results are columns of `ped`.
 2. **Repeatability Model**: Fitting both additive genetic and permanent environmental
-   effects. With ``R = I\\sigma_e^2`` the MME are, with
+   effects. With ``\\mathbf{R} = \\mathbf{I}\\sigma_e^2`` the MME are, with
    ``\\lambda_a = \\sigma_e^2/\\sigma_a^2`` and
    ``\\lambda_{pe} = \\sigma_e^2/\\sigma_{pe}^2``,
    ```math
    \\begin{bmatrix}
-   X'X & X'Z & X'W \\\\
-   Z'X & Z'Z + \\lambda_a A^{-1} & Z'W \\\\
-   W'X & W'Z & W'W + \\lambda_{pe} I
+   \\mathbf{X}'\\mathbf{X} & \\mathbf{X}'\\mathbf{Z} & \\mathbf{X}'\\mathbf{W} \\\\
+   \\mathbf{Z}'\\mathbf{X} & \\mathbf{Z}'\\mathbf{Z} + \\lambda_a \\mathbf{A}^{-1} &
+       \\mathbf{Z}'\\mathbf{W} \\\\
+   \\mathbf{W}'\\mathbf{X} & \\mathbf{W}'\\mathbf{Z} & \\mathbf{W}'\\mathbf{W} +
+       \\lambda_{pe} \\mathbf{I}
    \\end{bmatrix}
-   \\begin{bmatrix}\\hat{b} \\\\ \\hat{a} \\\\ \\hat{pe}\\end{bmatrix} =
-   \\begin{bmatrix}X'y \\\\ Z'y \\\\ W'y\\end{bmatrix},
+   \\begin{bmatrix}\\hat{\\mathbf{b}} \\\\ \\hat{\\mathbf{a}} \\\\
+       \\hat{\\mathbf{pe}}\\end{bmatrix} =
+   \\begin{bmatrix}\\mathbf{X}'\\mathbf{y} \\\\ \\mathbf{Z}'\\mathbf{y} \\\\
+       \\mathbf{W}'\\mathbf{y}\\end{bmatrix},
    ```
    written out explicitly and compared with `mme`.
-3. **Constraints**: ``X`` has 6 columns but rank 4. Besides the usual
+3. **Constraints**: ``\\mathbf{X}`` has 6 columns but rank 4. Besides the usual
    dependency between the HYS and parity levels, HYS 1 occurs only in
    parity 1 and HYS 3 only in parity 2. Two solutions are therefore set to
    zero (HYS 1 and 3, as in the book).
-4. **Daughter Yield Deviation (DYD)** (Section 5.2.3):
-   Records adjusted for fixed effects and permanent environmental effects:
-   ``y^* = y - X\\hat{b} - W\\hat{pe}``.
-   The daughter yield deviation of a sire is the weighted average of adjusted yields
-   of his daughters, corrected for the genetic merit of the daughters' dams.
+4. **Daughter Yield Deviation (DYD)** (Section 5.2.3): Records adjusted for fixed effects
+   and permanent environmental effects: ``\\mathbf{y}^* = \\mathbf{y} -
+   \\mathbf{X}\\hat{\\mathbf{b}} - \\mathbf{W}\\hat{\\mathbf{pe}}``. The daughter yield
+   deviation of a sire is the weighted average of adjusted yields of his daughters,
+   corrected for the genetic merit of the daughters' dams.
 
 # Returns
 A `NamedTuple` with fields:

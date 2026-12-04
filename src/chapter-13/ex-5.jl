@@ -7,23 +7,27 @@ effects (Mrode & Pocrnic, 2023, Section 13.5; Su et al., 2012; Vitezica et al., 
 # Model Formulation
 Extends genomic evaluation to capture non-allelic gene interaction (epistasis):
 ```math
-y = Xb + Z a_g + Z d_g + Z aa_g + e
+\\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{Z} \\mathbf{a}_g + \\mathbf{Z}
+    \\mathbf{d}_g + \\mathbf{Z} \\mathbf{aa}_g + \\mathbf{e}
 ```
 where:
-- ``a_g`` is the genomic additive effect (variance ``\\sigma_a^2 = 90.0``).
-- ``d_g`` is the genomic dominance effect (variance ``\\sigma_d^2 = 80.0``).
-- ``aa_g`` is the additive × additive epistatic effect (variance ``\\sigma_{aa}^2 = 6.0``).
--  The epistatic relationship matrix ``G_{AA}`` is obtained as the normalized Hadamard
-  (Schur) product of the additive relationship matrix:
+- ``\\mathbf{a}_g`` is the genomic additive effect (variance ``\\sigma_a^2 = 90.0``).
+- ``\\mathbf{d}_g`` is the genomic dominance effect (variance ``\\sigma_d^2 = 80.0``).
+- ``\\mathbf{aa}_g`` is the additive × additive epistatic effect (variance ``\\sigma_{aa}^2
+  = 6.0``).
+-  The epistatic relationship matrix ``\\mathbf{G}_{AA}`` is obtained as the normalized
+  Hadamard (Schur) product of the additive relationship matrix:
   ```math
-  G_{AA} = \\frac{G \\odot G}{\\mathrm{tr}(G \\odot G) / n}
+  \\mathbf{G}_{AA} = \\frac{\\mathbf{G} \\odot \\mathbf{G}}{\\mathrm{tr}(\\mathbf{G} \\odot
+      \\mathbf{G}) / n}
   ```
   built with `epistatic_grm(G)`.
 
 # Key Concepts Illustrated
-1. **``G_{AA}`` written out** as the Hadamard product `G .* G` scaled to a mean
+1. **``\\mathbf{G}_{AA}`` written out** as the Hadamard product `G .* G` scaled to a mean
    diagonal of 1, compared with `epistatic_grm`.
-2. **MME** as ``T'T + \\Sigma``, ``T = [X\\ Z\\ Z\\ Z]``, compared with `mme`; additive,
+2. **MME** as ``\\mathbf{T}'\\mathbf{T} + \\boldsymbol{\\Sigma}``, ``\\mathbf{T} =
+   [\\mathbf{X}\\ \\mathbf{Z}\\ \\mathbf{Z}\\ \\mathbf{Z}]``, compared with `mme`; additive,
    dominance, epistatic and total genetic values as columns of the pig table.
 
 # Returns

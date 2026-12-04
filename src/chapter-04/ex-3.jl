@@ -9,14 +9,14 @@ The breeding value of a non-parent ``i`` is its parent average plus a
 Mendelian sampling deviation, ``a_i = \\frac{1}{2}(a_{s_i} + a_{d_i}) + m_i``.
 Moving the Mendelian sampling of non-parents into the residual gives
 ```math
-y = Xb + W a_p + e^*
+\\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{W} \\mathbf{a}_p + \\mathbf{e}^*
 ```
 where:
 - Only parents (animals 1 to 6) are directly evaluated in the MME.
-- ``W`` maps records to parents: a row has a ``1`` for a parent's own record,
+- ``\\mathbf{W}`` maps records to parents: a row has a ``1`` for a parent's own record,
   and ``\\frac{1}{2}`` for the sire and dam of a non-parent.
-- ``\\mathrm{var}(a_p) = A_p \\sigma_a^2``, with ``A_p`` the relationships
-  among parents.
+- ``\\mathrm{var}(\\mathbf{a}_p) = \\mathbf{A}_p \\sigma_a^2``, with ``\\mathbf{A}_p`` the
+  relationships among parents.
 - Residual variance is ``\\sigma_e^2`` for records of parents and
   ``\\sigma_e^2 + m_i \\sigma_a^2`` for records of non-parents, where
   ``m_i = 1 - \\frac{1}{4}(1 + F_{s_i}) - \\frac{1}{4}(1 + F_{d_i})``
@@ -26,21 +26,24 @@ where:
 # Key Concepts Illustrated
 1. **Same data as Example 4.1**: one `DataFrame` with pedigree, records and
    all animal-level results.
-2. **Heterogeneous residuals**: ``R`` is diagonal but not ``I\\sigma_e^2``,
-   so there is no single variance ratio ``\\lambda``, and the MME must be
-   written in the general form:
+2. **Heterogeneous residuals**: ``\\mathbf{R}`` is diagonal but not
+   ``\\mathbf{I}\\sigma_e^2``, so there is no single variance ratio ``\\lambda``, and the
+   MME must be written in the general form:
    ```math
    \\begin{bmatrix}
-   X'R^{-1}X & X'R^{-1}W \\\\
-   W'R^{-1}X & W'R^{-1}W + A_p^{-1}/\\sigma_a^2
+   \\mathbf{X}'\\mathbf{R}^{-1}\\mathbf{X} & \\mathbf{X}'\\mathbf{R}^{-1}\\mathbf{W} \\\\
+   \\mathbf{W}'\\mathbf{R}^{-1}\\mathbf{X} & \\mathbf{W}'\\mathbf{R}^{-1}\\mathbf{W} +
+       \\mathbf{A}_p^{-1}/\\sigma_a^2
    \\end{bmatrix}
-   \\begin{bmatrix}\\hat{b} \\\\ \\hat{a}_p\\end{bmatrix} =
-   \\begin{bmatrix}X'R^{-1}y \\\\ W'R^{-1}y\\end{bmatrix}.
+   \\begin{bmatrix}\\hat{\\mathbf{b}} \\\\ \\hat{\\mathbf{a}}_p\\end{bmatrix} =
+   \\begin{bmatrix}\\mathbf{X}'\\mathbf{R}^{-1}\\mathbf{y} \\\\
+       \\mathbf{W}'\\mathbf{R}^{-1}\\mathbf{y}\\end{bmatrix}.
    ```
    It is written out explicitly and compared with `mme(...; Rinv)`.
 3. **Back-solving** non-parents (Eqn 4.26):
    ```math
-   \\hat{a}_i = \\mathrm{PA}_i + k_i \\left( y_i - x_i' \\hat{b} - \\mathrm{PA}_i \\right),
+   \\hat{a}_i = \\mathrm{PA}_i + k_i \\left( y_i - \\mathbf{x}_i' \\hat{\\mathbf{b}} -
+       \\mathrm{PA}_i \\right),
    \\quad \\mathrm{PA}_i = \\tfrac{1}{2}(\\hat{a}_{s_i} + \\hat{a}_{d_i}),
    \\quad k_i = \\frac{m_i \\sigma_a^2}{\\sigma_e^2 + m_i \\sigma_a^2},
    ```
@@ -55,7 +58,7 @@ A `NamedTuple` with fields:
 - `b`: Fixed sex effects solutions.
 - `a`: Full vector of EBVs for all 8 animals (parents + back-solved non-parents).
 - `ap`: Parent breeding value solutions from RAM MME.
-- `rinv`: Diagonal elements of ``R^{-1}``.
+- `rinv`: Diagonal elements of ``\\mathbf{R}^{-1}``.
 """
 function ex_04_3()
     println("Example 4.3: reduced animal model")

@@ -1,37 +1,44 @@
 """
     ex_13_2() -> NamedTuple
 
-Example 13.2: Solving directly for total genetic merit ``g = a + d``
-(Mrode & Pocrnic, 2023, Section 13.3.2).
+Example 13.2: Solving directly for total genetic merit ``\\mathbf{g} = \\mathbf{a} +
+\\mathbf{d}`` (Mrode & Pocrnic, 2023, Section 13.3.2).
 
 # Model Formulation
-Instead of setting up two sets of genetic equations (additive ``a`` and dominance ``d``),
-total genetic merit ``g = a + d`` can be evaluated directly in a single random effect:
+Instead of setting up two sets of genetic equations (additive ``\\mathbf{a}`` and dominance
+``\\mathbf{d}``), total genetic merit ``\\mathbf{g} = \\mathbf{a} + \\mathbf{d}`` can be
+evaluated directly in a single random effect:
 ```math
-y = Xb + Zg + e
+\\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{Z}\\mathbf{g} + \\mathbf{e}
 ```
 where:
-- ``\\mathrm{var}(g) = V = A \\sigma_a^2 + D \\sigma_d^2``.
-- Inverse covariance: ``V^{-1} = (A \\sigma_a^2 + D \\sigma_d^2)^{-1}``.
+- ``\\mathrm{var}(\\mathbf{g}) = \\mathbf{V} = \\mathbf{A} \\sigma_a^2 + \\mathbf{D}
+  \\sigma_d^2``.
+- Inverse covariance: ``\\mathbf{V}^{-1} = (\\mathbf{A} \\sigma_a^2 + \\mathbf{D}
+  \\sigma_d^2)^{-1}``.
 -  Post-recovery of individual additive and dominance components from total merit
-  ``\\hat{g}``:
+  ``\\hat{\\mathbf{g}}``:
   ```math
-  \\hat{a} = \\sigma_a^2 A V^{-1} \\hat{g}, \\quad \\hat{d} = \\sigma_d^2 D V^{-1} \\hat{g}
+  \\hat{\\mathbf{a}} = \\sigma_a^2 \\mathbf{A} \\mathbf{V}^{-1} \\hat{\\mathbf{g}}, \\quad
+      \\hat{\\mathbf{d}} = \\sigma_d^2 \\mathbf{D} \\mathbf{V}^{-1} \\hat{\\mathbf{g}}
   ```
 - This yields identical solutions to the separate model of Example 13.1 while halving the
   number of random genetic equations.
 
 # Key Concepts Illustrated
-1. **One genetic effect**: the MME ``[X'X\\ X'Z;\\ Z'X\\ Z'Z + \\sigma_e^2 V^{-1}]`` are
-   written out and compared with `mme`; ``\\hat{a}`` and ``\\hat{d}`` are recovered from
-   ``\\hat{g}`` and compared with the separate model of Example 13.1, fitted here.
-2. **Tables**: ``\\hat{g}``, ``\\hat{a}`` and ``\\hat{d}`` are added as columns of the pig
-   table.
+1. **One genetic effect**: the MME ``[\\mathbf{X}'\\mathbf{X}\\ \\mathbf{X}'\\mathbf{Z};\\
+   \\mathbf{Z}'\\mathbf{X}\\ \\mathbf{Z}'\\mathbf{Z} + \\sigma_e^2 \\mathbf{V}^{-1}]`` are
+   written out and compared with `mme`; ``\\hat{\\mathbf{a}}`` and ``\\hat{\\mathbf{d}}``
+   are recovered from ``\\hat{\\mathbf{g}}`` and compared with the separate model of Example
+   13.1, fitted here.
+2. **Tables**: ``\\hat{\\mathbf{g}}``, ``\\hat{\\mathbf{a}}`` and ``\\hat{\\mathbf{d}}`` are
+   added as columns of the pig table.
 
 # Returns
 A `NamedTuple` with fields:
 - `b`: Fixed pen effects.
-- `g`: Vector of total genetic merit ``\\hat{g} = \\hat{a} + \\hat{d}`` for all 12 pigs.
+- `g`: Vector of total genetic merit ``\\hat{\\mathbf{g}} = \\hat{\\mathbf{a}} +
+  \\hat{\\mathbf{d}}`` for all 12 pigs.
 - `a`: Recovered additive breeding values.
 - `d`: Recovered dominance deviations.
 - `ped`: The pigs with columns `g`, `bv` and `dv` added.

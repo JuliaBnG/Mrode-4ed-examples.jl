@@ -9,14 +9,14 @@ When animals are housed in groups (e.g. pigs in pens of three), an individual's 
 is affected by its own genes (direct breeding value, DBV) and the genes of its pen-mates
 (social/associative breeding value, SBV):
 ```math
-y_i = x_i' b + u_{Di} + \\sum_{j \\neq i} u_{Sj} + g_k + c_l + e_i^*
+y_i = \\mathbf{x}_i' \\mathbf{b} + u_{Di} + \\sum_{j \\neq i} u_{Sj} + g_k + c_l + e_i^*
 ```
 where:
 - ``u_{Di}`` is the direct genetic effect of animal ``i``, with variance ``\\sigma_{AD}^2``.
 -  ``u_{Sj}`` is the associative genetic effect of pen-mate ``j``, with variance
   ``\\sigma_{AS}^2``.
--  Direct and associative genetic effects are correlated:
-  ``\\mathrm{cov}(u_D, u_S) = \\sigma_{ADS}``, so ``G_0 = \\begin{bmatrix} \\sigma_{AD}^2 &
+-  Direct and associative genetic effects are correlated: ``\\mathrm{cov}(\\mathbf{u}_D,
+  \\mathbf{u}_S) = \\sigma_{ADS}``, so ``\\mathbf{G}_0 = \\begin{bmatrix} \\sigma_{AD}^2 &
   \\sigma_{ADS} \\\\ \\sigma_{ADS} & \\sigma_{AS}^2 \\end{bmatrix}``.
 - Total Breeding Value (TBV) is the overall effect on the group mean:
   ``\\mathrm{TBV}_i = u_{Di} + (n - 1) u_{Si}`` (here ``n = 3``).
@@ -29,18 +29,20 @@ where:
    all 15 pigs in one `DataFrame`; DBV, SBV, TBV and the EBV of the model
    without associative effects are added as columns, and the pen and litter
    solutions kept in tables of their own.
-2. **Associative Incidence Matrix**: ``Z_S = (VV' - I) Z_D``, where ``VV'``
-   marks records in the same pen; compared with
-   `associate_incidence(pen, pig, N)`.
-3. **MME** (Eqn 9.6) as ``T'T + \\Sigma`` with ``T = [X\\ Z_D\\ Z_S\\ V\\ W]`` and
-   ``\\Sigma`` holding ``\\alpha \\otimes A^{-1}`` (``\\alpha = \\sigma_{e^*}^2 G_0^{-1}``)
-   and the variance ratios of the group and litter effects; compared with `mme`.
+2. **Associative Incidence Matrix**: ``\\mathbf{Z}_S = (\\mathbf{V}\\mathbf{V}' -
+   \\mathbf{I}) \\mathbf{Z}_D``, where ``\\mathbf{V}\\mathbf{V}'`` marks records in the same
+   pen; compared with `associate_incidence(pen, pig, N)`.
+3. **MME** (Eqn 9.6) as ``\\mathbf{T}'\\mathbf{T} + \\boldsymbol{\\Sigma}`` with
+   ``\\mathbf{T} = [\\mathbf{X}\\ \\mathbf{Z}_D\\ \\mathbf{Z}_S\\ \\mathbf{V}\\
+   \\mathbf{W}]`` and ``\\boldsymbol{\\Sigma}`` holding ``\\boldsymbol{\\alpha} \\otimes
+   \\mathbf{A}^{-1}`` (``\\boldsymbol{\\alpha} = \\sigma_{e^*}^2 \\mathbf{G}_0^{-1}``) and
+   the variance ratios of the group and litter effects; compared with `mme`.
 4. **Comparison with Standard Animal Model**: Animal model ignoring associative effects.
 5. **Equivalence with Correlated Residuals Model** (Section 9.4): Instead of fitting an
-   explicit random group effect ``g``, pen-mates have correlated residuals:
-   ``R = \\sigma_e^2 [(1 - \\rho) I + \\rho VV']``, block diagonal
-   ``R_i = \\sigma_e^2 [(1 - \\rho) I_n + \\rho J_n]`` per pen, yielding identical
-   fixed and genetic solutions.
+   explicit random group effect ``\\mathbf{g}``, pen-mates have correlated residuals:
+   ``\\mathbf{R} = \\sigma_e^2 [(1 - \\rho) \\mathbf{I} + \\rho \\mathbf{V}\\mathbf{V}']``,
+   block diagonal ``\\mathbf{R}_i = \\sigma_e^2 [(1 - \\rho) \\mathbf{I}_n + \\rho
+   \\mathbf{J}_n]`` per pen, yielding identical fixed and genetic solutions.
 6. **Decomposition of DBV and SBV** (Section 9.3):
    Partition into Parent Average (PA) and direct/associative yield deviations (YD).
 

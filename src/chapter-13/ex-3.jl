@@ -1,11 +1,11 @@
 """
     gdmodel(f::Bool) -> NamedTuple
 
-Helper function fitting the genomic additive and dominance model.
-If `f == true`, individual genomic inbreeding (proportion of homozygous loci)
-is fitted as an extra fixed regression covariate to estimate inbreeding depression.
-The MME are written out as ``T'T + \\Sigma`` with ``T = [X\\ Z\\ Z]`` and compared with
-`mme`.
+Helper function fitting the genomic additive and dominance model. If `f == true`, individual
+genomic inbreeding (proportion of homozygous loci) is fitted as an extra fixed regression
+covariate to estimate inbreeding depression. The MME are written out as
+``\\mathbf{T}'\\mathbf{T} + \\boldsymbol{\\Sigma}`` with ``\\mathbf{T} = [\\mathbf{X}\\
+\\mathbf{Z}\\ \\mathbf{Z}]`` and compared with `mme`.
 """
 function gdmodel(f::Bool)
     (; M, pigs, σ²a, σ²d, σ²e) = data_13_3()
@@ -37,26 +37,30 @@ Examples 13.3 & 13.4: Genomic additive and dominance models and inbreeding depre
 # Model Formulation
 1. **Genomic Additive and Dominance Model** (Example 13.3):
    ```math
-   y = Xb + Z a_g + Z d_g + e
+   \\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{Z} \\mathbf{a}_g + \\mathbf{Z}
+       \\mathbf{d}_g + \\mathbf{e}
    ```
    where:
-   - ``G`` is the genomic additive relationship matrix (VanRaden method 1).
-   - ``D`` is the genomic dominance relationship matrix (Vitezica et al., 2013):
+   - ``\\mathbf{G}`` is the genomic additive relationship matrix (VanRaden method 1).
+   - ``\\mathbf{D}`` is the genomic dominance relationship matrix (Vitezica et al., 2013):
      under Hardy–Weinberg equilibrium the dominance coding is orthogonal to the additive
      coding, so the additive and dominance variances are separable and
-     ``\\mathrm{cov}(a_g, d_g) = 0``.
+     ``\\mathrm{cov}(\\mathbf{a}_g, \\mathbf{d}_g) = \\mathbf{0}``.
 2.  **Inbreeding Depression Covariate** (Example 13.4): Adds the individual genomic
    inbreeding coefficient ``f_i = 1 - \\mathrm{het}_i / m`` as a covariate to account for
    directional dominance (inbreeding depression):
    ```math
-   y = Xb + f_i \\beta_{\\mathrm{inb}} + Z a_g + Z d_g + e
+   \\mathbf{y} = \\mathbf{X}\\mathbf{b} + f_i \\beta_{\\mathrm{inb}} + \\mathbf{Z}
+       \\mathbf{a}_g + \\mathbf{Z} \\mathbf{d}_g + \\mathbf{e}
    ```
 
 # Key Concepts Illustrated
-1. **``G`` and ``D`` written out** from the additive coding ``Z = M - 2p`` and the
-   dominance coding of Vitezica et al. (2013) (``-2q^2``, ``2pq``, ``-2p^2`` for 2, 1, 0
-   copies of the counted allele), ``D = HH'/\\sum(2pq)^2``; compared with `grm`.
-2. **MME** as ``T'T + \\Sigma``, ``T = [X\\ Z\\ Z]``, compared with `mme`.
+1. **``\\mathbf{G}`` and ``\\mathbf{D}`` written out** from the additive coding
+   ``\\mathbf{Z} = \\mathbf{M} - 2\\mathbf{p}`` and the dominance coding of Vitezica et al.
+   (2013) (``-2q^2``, ``2pq``, ``-2p^2`` for 2, 1, 0 copies of the counted allele),
+   ``\\mathbf{D} = \\mathbf{H}\\mathbf{H}'/\\sum(2pq)^2``; compared with `grm`.
+2. **MME** as ``\\mathbf{T}'\\mathbf{T} + \\boldsymbol{\\Sigma}``, ``\\mathbf{T} =
+   [\\mathbf{X}\\ \\mathbf{Z}\\ \\mathbf{Z}]``, compared with `mme`.
 3. **Tables**: genomic inbreeding and the additive and dominance solutions of both
    models are added as columns of the pig table.
 

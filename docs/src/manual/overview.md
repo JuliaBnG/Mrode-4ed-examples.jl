@@ -6,10 +6,10 @@ When you first study *Linear Models for the Prediction of the Genetic
 Merit of Animals* (Mrode & Pocrnic, 2023), the hardest step is often
 bridging the gap between the matrix equations on the page and the code
 that actually computes the breeding values. If a program hides the
-incidence matrices $X$ and $Z$, the inverse relationship matrix
-$A^{-1}$, and the Mixed Model Equations (MME) inside a high-level
-formula interface, it is difficult to see how each record and pedigree
-link contributes to the system.
+incidence matrices $\mathbf{X}$ and $\mathbf{Z}$, the inverse
+relationship matrix $\mathbf{A}^{-1}$, and the Mixed Model Equations
+(MME) inside a high-level formula interface, it is difficult to see how
+each record and pedigree link contributes to the system.
 
 `Mrode4edExamples.jl` is written so that you can read each Julia script
 side by side with the textbook and see every matrix, table, and equation
@@ -21,9 +21,10 @@ explicitly:
    row numbers `1:n`, and base animals (founders) without records have
    `missing` in the trait column:
    - `ainv(ped)` reads only the `sire` and `dam` columns to build
-     $A^{-1}$ by Henderson's rules.
+     $\mathbf{A}^{-1}$ by Henderson's rules.
    - `rec = dropmissing(ped, :wwg)` selects the recorded animals to form
-     the observation vector $y$ and incidence matrices $X$ and $Z$.
+     the observation vector $\mathbf{y}$ and incidence matrices
+     $\mathbf{X}$ and $\mathbf{Z}$.
    - As the example runs, animal-level results—EBVs, prediction error
      variances, reliabilities, parent averages ($\mathrm{PA}$), yield
      deviations ($\mathrm{YD}$), progeny contributions ($\mathrm{PC}$),
@@ -33,59 +34,69 @@ explicitly:
    records are kept in two tables and combined with `groupby`,
    `combine`, `leftjoin!`, `stack`, or `unstack`.
 
-2. **Two forms of the Mixed Model Equations**:
-   For the linear mixed model $y = Xb + Za + e$ with
-   $\mathrm{var}(a) = G = A\sigma_a^2$ and $\mathrm{var}(e) = R$, the
-   general MME are
+2. **Two forms of the Mixed Model Equations**: For the linear mixed
+   model $\mathbf{y} = \mathbf{X}\mathbf{b} + \mathbf{Z}\mathbf{a} +
+   \mathbf{e}$ with $\mathrm{var}(\mathbf{a}) = \mathbf{G} =
+   \mathbf{A}\sigma_a^2$ and $\mathrm{var}(\mathbf{e}) = \mathbf{R}$,
+   the general MME are
    ```math
    \begin{bmatrix}
-   X'R^{-1}X & X'R^{-1}Z \\
-   Z'R^{-1}X & Z'R^{-1}Z + A^{-1}/\sigma_a^2
+   \mathbf{X}'\mathbf{R}^{-1}\mathbf{X} &
+       \mathbf{X}'\mathbf{R}^{-1}\mathbf{Z} \\
+   \mathbf{Z}'\mathbf{R}^{-1}\mathbf{X} &
+       \mathbf{Z}'\mathbf{R}^{-1}\mathbf{Z} + \mathbf{A}^{-1}/\sigma_a^2
    \end{bmatrix}
-   \begin{bmatrix} \hat{b} \\ \hat{a} \end{bmatrix}
+   \begin{bmatrix} \hat{\mathbf{b}} \\ \hat{\mathbf{a}} \end{bmatrix}
    =
-   \begin{bmatrix} X'R^{-1}y \\ Z'R^{-1}y \end{bmatrix}.
+   \begin{bmatrix} \mathbf{X}'\mathbf{R}^{-1}\mathbf{y} \\
+       \mathbf{Z}'\mathbf{R}^{-1}\mathbf{y} \end{bmatrix}.
    ```
-   When every record has the same residual variance, $R = I\sigma_e^2$,
-   multiplying both sides by $\sigma_e^2$ gives the textbook's
-   variance-ratio form with $\lambda = \sigma_e^2 / \sigma_a^2$:
+   When every record has the same residual variance, $\mathbf{R} =
+   \mathbf{I}\sigma_e^2$, multiplying both sides by $\sigma_e^2$ gives
+   the textbook's variance-ratio form with $\lambda = \sigma_e^2 /
+   \sigma_a^2$:
    ```math
    \begin{bmatrix}
-   X'X & X'Z \\
-   Z'X & Z'Z + \lambda A^{-1}
+   \mathbf{X}'\mathbf{X} & \mathbf{X}'\mathbf{Z} \\
+   \mathbf{Z}'\mathbf{X} & \mathbf{Z}'\mathbf{Z} + \lambda
+       \mathbf{A}^{-1}
    \end{bmatrix}
-   \begin{bmatrix} \hat{b} \\ \hat{a} \end{bmatrix}
+   \begin{bmatrix} \hat{\mathbf{b}} \\ \hat{\mathbf{a}} \end{bmatrix}
    =
-   \begin{bmatrix} X'y \\ Z'y \end{bmatrix}.
+   \begin{bmatrix} \mathbf{X}'\mathbf{y} \\ \mathbf{Z}'\mathbf{y}
+       \end{bmatrix}.
    ```
    Notice how the two forms relate:
-   - In the general $R^{-1}$ form, the inverse of the coefficient matrix
-     gives the prediction error variance directly,
-     $\mathrm{PEV}(\hat{a}_i) = (C^{-1})_{aa,ii}$, and heterogeneous
-     residuals (such as Mendelian-sampling weights in a Reduced Animal
-     Model, EDC weights in MACE and SNP-BLUP, or crossbred residuals in
-     BOA) are handled naturally through $R^{-1}$.
+   - In the general $\mathbf{R}^{-1}$ form, the inverse of the
+     coefficient matrix gives the prediction error variance directly,
+     $\mathrm{PEV}(\hat{a}_i) = (\mathbf{C}^{-1})_{aa,ii}$, and
+     heterogeneous residuals (such as Mendelian-sampling weights in a
+     Reduced Animal Model, EDC weights in MACE and SNP-BLUP, or
+     crossbred residuals in BOA) are handled naturally through
+     $\mathbf{R}^{-1}$.
    - In the $\lambda$ form, the coefficient matrix is the general one
      multiplied by $\sigma_e^2$ (its inverse is scaled by
      $1/\sigma_e^2$), so $\mathrm{PEV}(\hat{a}_i) = d_i \sigma_e^2$ and
      $r_i^2 = 1 - d_i \lambda$, where $d_i$ is the $i$-th diagonal of
-     the animal block of $C^{-1}$.
+     the animal block of $\mathbf{C}^{-1}$.
 
    In [`ex_04_1`](@ref), both forms are written out as Julia block
    matrices and shown to give the same solutions. Throughout the
    package, each example writes the MME in whichever form fits the model
    best—a $2 \times 2$ block matrix, a Kronecker product with `kron` for
-   multi-trait models, or $T'T + \Sigma$ with $T = [X\ Z\ W\ \dots]$
-   when several random effects are fitted—and then checks that the
-   explicit matrix equals `mme(...)`.
+   multi-trait models, or $\mathbf{T}'\mathbf{T} + \boldsymbol{\Sigma}$
+   with $\mathbf{T} = [\mathbf{X}\ \mathbf{Z}\ \mathbf{W}\ \dots]$ when
+   several random effects are fitted—and then checks that the explicit
+   matrix equals `mme(...)`.
 
-3. **Algorithms written out in plain Julia**:
-   Whenever a new concept is introduced—back-solving non-parents in RAM,
-   building $A^{*-1}$ for unknown parent groups from $A^{-1}$ and $Q$,
-   Cockerham's rule for dominance $D$, Vitezica's genomic dominance
-   coding, pseudo-SNPs from haplotypes, GBLUP back-solving and selection
-   index, tuning $G$ to $A_{22}$ and forming $H^{-1}$, the APY inverse
-   from core and non-core blocks, WLS covariance functions, Henderson's
+3. **Algorithms written out in plain Julia**: Whenever a new concept is
+   introduced—back-solving non-parents in RAM, building
+   $\mathbf{A}^{*-1}$ for unknown parent groups from $\mathbf{A}^{-1}$
+   and $\mathbf{Q}$, Cockerham's rule for dominance $\mathbf{D}$,
+   Vitezica's genomic dominance coding, pseudo-SNPs from haplotypes,
+   GBLUP back-solving and selection index, tuning $\mathbf{G}$ to
+   $\mathbf{A}_{22}$ and forming $\mathbf{H}^{-1}$, the APY inverse from
+   core and non-core blocks, WLS covariance functions, Henderson's
    Method 3, REML updates, a Gibbs sweep, Jacobi, Gauss–Seidel, or
    matrix-free PCG—the script writes the calculation out in a few lines
    of Julia and compares it with the library routine.
@@ -101,7 +112,7 @@ Every worked example is a function `ex_CC_N()` in
 | Function | Chapter | Topic |
 |:---|:---:|:---|
 | `ex_04_1()` | 4 | Univariate animal model, accuracy, and PA/YD/PC partition |
-| `ex_04_2()` | 4 | Sire model compared with $\frac{1}{2}\hat{a}$ from the animal model |
+| `ex_04_2()` | 4 | Sire model compared with $\frac{1}{2}\hat{\mathbf{a}}$ from the animal model |
 | `ex_04_3()` | 4 | Reduced Animal Model (RAM) and back-solving non-parents |
 | `ex_04_4()` | 4 | Unknown parent groups via the Quaas–Pollak (QP) transformation |
 | `ex_05_1()` | 5 | Repeatability model and daughter yield deviations (DYD) |
@@ -112,8 +123,8 @@ Every worked example is a function `ex_CC_N()` in
 | `ex_11_2()` | 11 | SNP-BLUP (unweighted and EDC-weighted) |
 | `ex_11_3()` | 11 | GBLUP, back-solving SNP effects, and selection-index form |
 | `ex_11_9()` | 11 | BayesA, BayesB, BayesC, and BayesC$\pi$ via residual updating |
-| `ex_12_1()` | 12 | Single-step GBLUP (blending, tuning $G$ to $A_{22}$, and $H^{-1}$) |
-| `ex_12_2()` | 12 | Algorithm for Proven and Young (APY) sparse $G^{-1}$ |
+| `ex_12_1()` | 12 | Single-step GBLUP (blending, tuning $\mathbf{G}$ to $\mathbf{A}_{22}$, and $\mathbf{H}^{-1}$) |
+| `ex_12_2()` | 12 | Algorithm for Proven and Young (APY) sparse $\mathbf{G}^{-1}$ |
 | `ex_13_1()` | 13 | Pedigree additive and dominance model (Cockerham's rule) |
 | `ex_14_1()` | 14 | Multibreed partial relationship matrices and RR approximation |
 | `ex_15_1()` | 15 | Threshold (probit) sire model for ordered categorical traits |

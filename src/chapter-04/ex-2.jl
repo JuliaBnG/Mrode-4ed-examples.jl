@@ -6,13 +6,13 @@ Example 4.2: Sire model for pre-weaning gain (WWG) of beef calves
 
 # Model Formulation
 ```math
-y = Xb + Z_s s + e
+\\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{Z}_s \\mathbf{s} + \\mathbf{e}
 ```
 where:
-- ``y`` is the vector of pre-weaning gain records for 5 calves.
-- ``b`` is the vector of fixed sex effects (Male, Female).
-- ``s`` is the vector of random sire transmitting abilities (sires 1, 3, and 4),
-  with ``\\mathrm{var}(s) = A_s \\sigma_s^2``.
+- ``\\mathbf{y}`` is the vector of pre-weaning gain records for 5 calves.
+- ``\\mathbf{b}`` is the vector of fixed sex effects (Male, Female).
+- ``\\mathbf{s}`` is the vector of random sire transmitting abilities (sires 1, 3, and 4),
+  with ``\\mathrm{var}(\\mathbf{s}) = \\mathbf{A}_s \\sigma_s^2``.
 - In a sire model, sire genetic variance is one quarter of additive genetic variance:
   ``\\sigma_s^2 = \\frac{1}{4} \\sigma_a^2 = 5.0``.
 - Residual variance includes the remaining additive genetic variance and environmental
@@ -27,26 +27,26 @@ where:
    (sire 4 is a son of sire 1); dams are set to unknown, as in the book.
    For `ainv` the sires are recoded `1:3` in order of their IDs, so that
    parents still precede progeny.
-3. **MME**, written out explicitly for ``R = I\\sigma_e^2``:
+3. **MME**, written out explicitly for ``\\mathbf{R} = \\mathbf{I}\\sigma_e^2``:
    ```math
    \\begin{bmatrix}
-   X'X & X'Z_s \\\\
-   Z_s'X & Z_s'Z_s + \\alpha_s A_s^{-1}
+   \\mathbf{X}'\\mathbf{X} & \\mathbf{X}'\\mathbf{Z}_s \\\\
+   \\mathbf{Z}_s'\\mathbf{X} & \\mathbf{Z}_s'\\mathbf{Z}_s + \\alpha_s \\mathbf{A}_s^{-1}
    \\end{bmatrix}
-   \\begin{bmatrix}\\hat{b} \\\\ \\hat{s}\\end{bmatrix} =
-   \\begin{bmatrix}X'y \\\\ Z_s'y\\end{bmatrix},
+   \\begin{bmatrix}\\hat{\\mathbf{b}} \\\\ \\hat{\\mathbf{s}}\\end{bmatrix} =
+   \\begin{bmatrix}\\mathbf{X}'\\mathbf{y} \\\\ \\mathbf{Z}_s'\\mathbf{y}\\end{bmatrix},
    ```
    and compared with `mme`. See [`ex_04_1`](@ref) for the general
-   ``R^{-1}`` form.
-4. **Comparison with the animal model**: the transmitting ability is half the
-   breeding value, ``s = \\frac{1}{2} a``, but the *estimates* need not agree:
-   the sire model uses only progeny records, and ignores the sires' own records
-   (sire 4), the dams and their relationships. Here even the ranking of the
-   three sires differs from ``\\frac{1}{2}\\hat{a}`` of Example 4.1.
+   ``\\mathbf{R}^{-1}`` form.
+4. **Comparison with the animal model**: the transmitting ability is half the breeding
+   value, ``\\mathbf{s} = \\frac{1}{2} \\mathbf{a}``, but the *estimates* need not agree:
+   the sire model uses only progeny records, and ignores the sires' own records (sire 4),
+   the dams and their relationships. Here even the ranking of the three sires differs from
+   ``\\frac{1}{2}\\hat{\\mathbf{a}}`` of Example 4.1.
 
 # Returns
 A `NamedTuple` with fields:
-- `sires`: Table of sires with the sire solutions `s` and ``\\frac{1}{2}\\hat{a}``
+- `sires`: Table of sires with the sire solutions `s` and ``\\frac{1}{2}\\hat{\\mathbf{a}}``
   of Example 4.1.
 - `b`: Fixed sex effect solutions.
 - `s`: Vector of sire transmitting abilities.

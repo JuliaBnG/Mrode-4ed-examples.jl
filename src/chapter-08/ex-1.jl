@@ -42,37 +42,44 @@ Phenotypes for maternal traits are influenced by the calf's own genes (direct ge
 effect) and the dam's maternal environment (maternal genetic and maternal permanent
 environmental effects):
 ```math
-y = Xb + Z u + W m + S pe_{\\mathrm{mat}} + e
+\\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{Z} \\mathbf{u} + \\mathbf{W} \\mathbf{m} +
+    \\mathbf{S} \\mathbf{pe}_{\\mathrm{mat}} + \\mathbf{e}
 ```
 where:
-- ``b`` is the vector of fixed herd and pen effects.
--  ``u`` is the direct additive genetic effect of the calf, with
-  ``\\mathrm{var}(u) = A \\sigma_u^2``.
--  ``m`` is the maternal additive genetic effect of the dam, with
-  ``\\mathrm{var}(m) = A \\sigma_m^2``.
--  Direct and maternal genetic effects are correlated:
-  ``\\mathrm{cov}(u, m) = \\sigma_{um}``, so
-  ``\\mathrm{var}\\begin{pmatrix} u \\\\ m \\end{pmatrix} = G_0 \\otimes A`` with
-  ``G_0 = \\begin{bmatrix} 150.0 & -40.0 \\\\ -40.0 & 90.0 \\end{bmatrix}``.
--  ``pe_{\\mathrm{mat}}`` is the maternal permanent environmental effect of dams with
-  recorded progeny, with ``\\mathrm{var}(pe_{\\mathrm{mat}}) = I \\sigma_{pe}^2``
-  (``\\sigma_{pe}^2 = 40.0``).
-- ``e`` is the temporary environmental error, with ``\\sigma_e^2 = 350.0``.
+- ``\\mathbf{b}`` is the vector of fixed herd and pen effects.
+-  ``\\mathbf{u}`` is the direct additive genetic effect of the calf, with
+  ``\\mathrm{var}(\\mathbf{u}) = \\mathbf{A} \\sigma_u^2``.
+-  ``\\mathbf{m}`` is the maternal additive genetic effect of the dam, with
+  ``\\mathrm{var}(\\mathbf{m}) = \\mathbf{A} \\sigma_m^2``.
+-  Direct and maternal genetic effects are correlated: ``\\mathrm{cov}(\\mathbf{u},
+  \\mathbf{m}) = \\sigma_{um}``, so ``\\mathrm{var}\\begin{pmatrix} \\mathbf{u} \\\\
+  \\mathbf{m} \\end{pmatrix} = \\mathbf{G}_0 \\otimes \\mathbf{A}`` with ``\\mathbf{G}_0 =
+  \\begin{bmatrix} 150.0 & -40.0 \\\\ -40.0 & 90.0 \\end{bmatrix}``.
+-  ``\\mathbf{pe}_{\\mathrm{mat}}`` is the maternal permanent environmental effect of dams
+  with recorded progeny, with ``\\mathrm{var}(\\mathbf{pe}_{\\mathrm{mat}}) = \\mathbf{I}
+  \\sigma_{pe}^2`` (``\\sigma_{pe}^2 = 40.0``).
+- ``\\mathbf{e}`` is the temporary environmental error, with ``\\sigma_e^2 = 350.0``.
 
 # Key Concepts Illustrated
 1. **One table for the data**: pedigree, herd, pen and birth weight of all 14
    animals in one `DataFrame`; the direct, maternal and maternal pe solutions
    are added as columns.
 2. **Correlated Direct and Maternal Random Effects**: the record of a calf is
-   linked to its own direct effect by ``Z`` and to its dam's maternal effect by
-   ``W``. With ``\\alpha = \\sigma_e^2 G_0^{-1}`` and
+   linked to its own direct effect by ``\\mathbf{Z}`` and to its dam's maternal effect by
+   ``\\mathbf{W}``. With ``\\boldsymbol{\\alpha} = \\sigma_e^2 \\mathbf{G}_0^{-1}`` and
    ``\\lambda_{pe} = \\sigma_e^2 / \\sigma_{pe}^2``, the MME are
    ```math
    \\begin{bmatrix}
-   X'X & X'Z & X'W & X'S \\\\
-   Z'X & Z'Z + \\alpha_{11} A^{-1} & Z'W + \\alpha_{12} A^{-1} & Z'S \\\\
-   W'X & W'Z + \\alpha_{21} A^{-1} & W'W + \\alpha_{22} A^{-1} & W'S \\\\
-   S'X & S'Z & S'W & S'S + \\lambda_{pe} I
+   \\mathbf{X}'\\mathbf{X} & \\mathbf{X}'\\mathbf{Z} & \\mathbf{X}'\\mathbf{W} &
+       \\mathbf{X}'\\mathbf{S} \\\\
+   \\mathbf{Z}'\\mathbf{X} & \\mathbf{Z}'\\mathbf{Z} + \\alpha_{11} \\mathbf{A}^{-1} &
+       \\mathbf{Z}'\\mathbf{W} + \\alpha_{12} \\mathbf{A}^{-1} & \\mathbf{Z}'\\mathbf{S}
+       \\\\
+   \\mathbf{W}'\\mathbf{X} & \\mathbf{W}'\\mathbf{Z} + \\alpha_{21} \\mathbf{A}^{-1} &
+       \\mathbf{W}'\\mathbf{W} + \\alpha_{22} \\mathbf{A}^{-1} & \\mathbf{W}'\\mathbf{S}
+       \\\\
+   \\mathbf{S}'\\mathbf{X} & \\mathbf{S}'\\mathbf{Z} & \\mathbf{S}'\\mathbf{W} &
+       \\mathbf{S}'\\mathbf{S} + \\lambda_{pe} \\mathbf{I}
    \\end{bmatrix},
    ```
    written out explicitly and compared with

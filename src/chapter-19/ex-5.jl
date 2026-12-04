@@ -7,11 +7,12 @@ iteration (Mrode & Pocrnic, 2023, Section 19.5.3).
 # Model Formulation
 For the maternal RAM of [`ex_08_2`](@ref):
 ```math
-y = Xb + Z_1 a_p + Z_2 m_p + S pe + e^*
+\\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{Z}_1 \\mathbf{a}_p + \\mathbf{Z}_2
+    \\mathbf{m}_p + \\mathbf{S} \\mathbf{pe} + \\mathbf{e}^*
 ```
-where ``a_p`` and ``m_p`` are the direct and maternal breeding values of parents only
-(animals 1–9). Absorbing the direct Mendelian sampling of non-parent calves (animals 10–14)
-into ``e^*`` gives heterogeneous residual variances:
+where ``\\mathbf{a}_p`` and ``\\mathbf{m}_p`` are the direct and maternal breeding values of
+parents only (animals 1–9). Absorbing the direct Mendelian sampling of non-parent calves
+(animals 10–14) into ``\\mathbf{e}^*`` gives heterogeneous residual variances:
 - For records of parent calves (animals 5–9): ``\\sigma_{e^*}^2 = \\sigma_e^2 = 350``
   (``R_{ii}^{-1} = 1/350 \\approx 0.002857``).
 - For records of non-parent calves (animals 10–14):
@@ -34,10 +35,10 @@ into ``e^*`` gives heterogeneous residual variances:
 The dataset is that of Table 8.1 ([`ex_08_1`](@ref) and [`ex_08_2`](@ref)), where the second
 fixed factor is called "Pen" (levels 1 and 2); in Example 19.5 the book labels those same
 two levels "Sex" (Male and Female). In addition, because Mrode's relative stopping criterion
-divides by ``\\|x^{(k)}\\|^2`` (which is dominated by the herd means near 30), stopping at
-``10^{-14}`` leaves errors of order ``10^{-5}`` in the random effects; we iterate to
-``10^{-24}`` so that the random effects and cell means match [`ex_08_2`](@ref) to 8 decimal
-places.
+divides by ``\\|\\mathbf{x}^{(k)}\\|^2`` (which is dominated by the herd means near 30),
+stopping at ``10^{-14}`` leaves errors of order ``10^{-5}`` in the random effects; we
+iterate to ``10^{-24}`` so that the random effects and cell means match [`ex_08_2`](@ref) to
+8 decimal places.
 
 # Returns
 A `DataFrame` of the 9 parents with their `direct`, `maternal`, and maternal `pe` solutions.

@@ -10,31 +10,37 @@ recorded only on females), no animal can have records on both traits simultaneou
 The residual covariance between the traits is therefore not estimable and is set
 to zero:
 ```math
-R_0 = \\begin{bmatrix} \\sigma_{e1}^2 & 0 \\\\ 0 & \\sigma_{e2}^2 \\end{bmatrix} =
+\\mathbf{R}_0 = \\begin{bmatrix} \\sigma_{e1}^2 & 0 \\\\ 0 & \\sigma_{e2}^2 \\end{bmatrix} =
 \\begin{bmatrix} 77.0 & 0 \\\\ 0 & 70.0 \\end{bmatrix}
 ```
 while the genetic covariance is non-zero:
 ```math
-G_0 = \\begin{bmatrix} 43.0 & 18.0 \\\\ 18.0 & 30.0 \\end{bmatrix}
+\\mathbf{G}_0 = \\begin{bmatrix} 43.0 & 18.0 \\\\ 18.0 & 30.0 \\end{bmatrix}
 ```
 
 # Key Concepts Illustrated
 1. **One table for the data**: pedigree, sex, HYS and both traits of all 17
    animals in one `DataFrame`, with `missing` where a trait is not recorded;
    the EBV of both traits are added as columns.
-2. **Sex-Limited Traits and Correlated Relatives**: Information flows across traits
-   strictly through genetic relationships in ``A^{-1}`` and genetic covariance ``G_0``.
-   With ``r^{11} = 1/\\sigma_{e1}^2`` and ``r^{22} = 1/\\sigma_{e2}^2``, the MME are
+2. **Sex-Limited Traits and Correlated Relatives**: Information flows across traits strictly
+   through genetic relationships in ``\\mathbf{A}^{-1}`` and genetic covariance
+   ``\\mathbf{G}_0``. With ``r^{11} = 1/\\sigma_{e1}^2`` and ``r^{22} = 1/\\sigma_{e2}^2``,
+   the MME are
    ```math
    \\begin{bmatrix}
-   X_1' r^{11} X_1 & 0 & X_1' r^{11} Z_1 & 0 \\\\
-   0 & X_2' r^{22} X_2 & 0 & X_2' r^{22} Z_2 \\\\
-   Z_1' r^{11} X_1 & 0 & Z_1' r^{11} Z_1 + A^{-1} g^{11} & A^{-1} g^{12} \\\\
-   0 & Z_2' r^{22} X_2 & A^{-1} g^{21} & Z_2' r^{22} Z_2 + A^{-1} g^{22}
+   \\mathbf{X}_1' r^{11} \\mathbf{X}_1 & \\mathbf{0} & \\mathbf{X}_1' r^{11} \\mathbf{Z}_1
+       & \\mathbf{0} \\\\
+   \\mathbf{0} & \\mathbf{X}_2' r^{22} \\mathbf{X}_2 & \\mathbf{0} & \\mathbf{X}_2' r^{22}
+       \\mathbf{Z}_2 \\\\
+   \\mathbf{Z}_1' r^{11} \\mathbf{X}_1 & \\mathbf{0} & \\mathbf{Z}_1' r^{11} \\mathbf{Z}_1 +
+       \\mathbf{A}^{-1} g^{11} & \\mathbf{A}^{-1} g^{12} \\\\
+   \\mathbf{0} & \\mathbf{Z}_2' r^{22} \\mathbf{X}_2 & \\mathbf{A}^{-1} g^{21} &
+       \\mathbf{Z}_2'
+       r^{22} \\mathbf{Z}_2 + \\mathbf{A}^{-1} g^{22}
    \\end{bmatrix},
    ```
-   where ``g^{ij}`` are the elements of ``G_0^{-1}``: the only blocks linking
-   the traits are ``A^{-1} g^{12}``. Written out explicitly and compared with
+   where ``g^{ij}`` are the elements of ``\\mathbf{G}_0^{-1}``: the only blocks linking
+   the traits are ``\\mathbf{A}^{-1} g^{12}``. Written out explicitly and compared with
    `mt_stack`, `mt_blocks`, and `mt_rinv`.
 3. **Unequal Fixed Effect Levels**: Yearling weight has only 2 HYS levels, while fat yield
    has 3 HYS levels.

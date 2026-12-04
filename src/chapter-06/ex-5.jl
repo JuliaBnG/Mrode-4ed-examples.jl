@@ -8,15 +8,15 @@ Example 6.5: Multi-trait Across-Country Evaluation (MACE) of bulls
 MACE evaluates bulls internationally using national genetic evaluation summaries
 (Deregressed Proofs, DRP) rather than raw individual phenotypes:
 ```math
-y_i = X_i c_i + Z_i s_i + e_i
+\\mathbf{y}_i = \\mathbf{X}_i c_i + \\mathbf{Z}_i \\mathbf{s}_i + \\mathbf{e}_i
 ```
 where:
-- ``y_i`` is the vector of DRP in country ``i`` (countries 1 and 2).
+- ``\\mathbf{y}_i`` is the vector of DRP in country ``i`` (countries 1 and 2).
 - ``c_i`` is the fixed country mean.
-- ``s_i`` is the vector of sire transmitting abilities across countries, modeled with
-  sire–maternal-grandsire (sire–MGS) relationships and phantom parent groups.
-- ``\\mathrm{var}(s) = G_0 \\otimes A_{\\mathrm{smgs}}``.
-- ``\\mathrm{var}(e_i) = \\mathrm{diag}(\\sigma_{ei}^2 / \\mathrm{EDC}_{ik})``,
+- ``\\mathbf{s}_i`` is the vector of sire transmitting abilities across countries, modeled
+  with sire–maternal-grandsire (sire–MGS) relationships and phantom parent groups.
+- ``\\mathrm{var}(\\mathbf{s}) = \\mathbf{G}_0 \\otimes \\mathbf{A}_{\\mathrm{smgs}}``.
+- ``\\mathrm{var}(\\mathbf{e}_i) = \\mathrm{diag}(\\sigma_{ei}^2 / \\mathrm{EDC}_{ik})``,
   weighted inversely by each bull's Effective Daughter Contribution (EDC).
 
 # Key Concepts Illustrated
@@ -26,25 +26,27 @@ where:
    groups.
 2. **Sire–MGS Model with Phantom Parent Groups**:
    Constructed via `ainv_smgs` with group equations stabilized.
-3. **Heterogeneous residuals**:
-   ``R^{-1} = \\mathrm{diag}(\\mathrm{EDC}_{ik}/\\sigma_{ei}^2)`` differs for every proof,
-   so the MME are in the general form
+3. **Heterogeneous residuals**: ``\\mathbf{R}^{-1} =
+   \\mathrm{diag}(\\mathrm{EDC}_{ik}/\\sigma_{ei}^2)`` differs for every proof, so the MME
+   are in the general form
    ```math
    \\begin{bmatrix}
-   X'R^{-1}X & X'R^{-1}Z \\\\
-   Z'R^{-1}X & Z'R^{-1}Z + G_0^{-1} \\otimes A_{\\mathrm{smgs}}^{-1} + S
+   \\mathbf{X}'\\mathbf{R}^{-1}\\mathbf{X} & \\mathbf{X}'\\mathbf{R}^{-1}\\mathbf{Z} \\\\
+   \\mathbf{Z}'\\mathbf{R}^{-1}\\mathbf{X} & \\mathbf{Z}'\\mathbf{R}^{-1}\\mathbf{Z} +
+       \\mathbf{G}_0^{-1} \\otimes \\mathbf{A}_{\\mathrm{smgs}}^{-1} + \\mathbf{S}
    \\end{bmatrix},
    ```
-   with ``Z = \\mathrm{blockdiag}(Z_1, Z_2)`` and ``S`` adding 1 to the
-   diagonals of the group equations. Written out explicitly and compared
-   with `mme(...; Rinv)`.
+   with ``\\mathbf{Z} = \\mathrm{blockdiag}(\\mathbf{Z}_1, \\mathbf{Z}_2)`` and
+   ``\\mathbf{S}`` adding 1 to the diagonals of the group equations. Written out explicitly
+   and compared with `mme(...; Rinv)`.
 4. **Decomposition of MACE Proofs** (Eqns 6.19–6.21):
    Decomposes proofs into Parent Average (PA), Country Daughter Yield Deviation (CD),
    and Progeny Contribution (PC) through daughters and maternal grandsons.
 
 # Notes on Text Discrepancies
-1. The book prints ``W_1`` for bull 3 with a spurious (1, 2) entry of ``-0.3614``.
-   Since ``W_1 + W_2 = I`` and ``W_2 = [0.5771, 0; 0.3614, 0]``, the (1, 2) element is 0.
+1. The book prints ``\\mathbf{W}_1`` for bull 3 with a spurious (1, 2) entry of ``-0.3614``.
+   Since ``\\mathbf{W}_1 + \\mathbf{W}_2 = \\mathbf{I}`` and ``\\mathbf{W}_2 = [0.5771, 0;
+   0.3614, 0]``, the (1, 2) element is 0.
 2.  Eqn 6.21 in the book is printed with a minus sign; because
    ``g^{21} / g^{22} = -g_{12} / g_{11}``, the formula requires a plus sign, which also
    reproduces the book's own value of 5.001.

@@ -6,38 +6,39 @@ cross-validation (Mrode & Pocrnic, 2023, Sections 11.4.2, 11.4.4–11.4.5 and 11
 2008).
 
 # Model Formulation and Equivalence
-GBLUP fits animal genetic effects using the genomic relationship matrix ``G``:
+GBLUP fits animal genetic effects using the genomic relationship matrix ``\\mathbf{G}``:
 ```math
-y = \\mathbf{1}\\mu + W a + e
+\\mathbf{y} = \\mathbf{1}\\mu + \\mathbf{W} \\mathbf{a} + \\mathbf{e}
 ```
-where ``\\mathrm{var}(a) = G \\sigma_a^2``, with VanRaden (2008) method 1:
+where ``\\mathrm{var}(\\mathbf{a}) = \\mathbf{G} \\sigma_a^2``, with VanRaden (2008) method
+1:
 ```math
-G = \\frac{Z Z'}{2 \\sum p_j (1 - p_j)}
+\\mathbf{G} = \\frac{\\mathbf{Z} \\mathbf{Z}'}{2 \\sum p_j (1 - p_j)}
 ```
-with ``Z = M - 2p`` (centered genotypes).
+with ``\\mathbf{Z} = \\mathbf{M} - 2\\mathbf{p}`` (centered genotypes).
 
 # Key Concepts Illustrated
 1. **VanRaden G Matrix Construction**: Built via `grm(M', p)`, checked against
-   ``ZZ'/k``.
-2. **GBLUP MME** ``[X'X\\ X'W;\\ W'X\\ W'W + \\lambda G^{-1}]``, written out and
-   compared with `mme`. With 10 SNPs, ``G`` (14 × 14) has rank 10 and is
-   singular, so ``G + 0.01I`` is inverted.
-3. **Equivalence of GBLUP and SNP-BLUP**:
-   GBLUP animal solutions ``\\hat{a}`` equal ``Z \\hat{g}`` from SNP-BLUP, here up to
-   the regularization of ``G`` (within 0.01). The selection index, which needs
-   no inverse of ``G``, reproduces the SNP-BLUP values.
+   ``\\mathbf{Z}\\mathbf{Z}'/k``.
+2. **GBLUP MME** ``[\\mathbf{X}'\\mathbf{X}\\ \\mathbf{X}'\\mathbf{W};\\
+   \\mathbf{W}'\\mathbf{X}\\ \\mathbf{W}'\\mathbf{W} + \\lambda \\mathbf{G}^{-1}]``, written
+   out and compared with `mme`. With 10 SNPs, ``\\mathbf{G}`` (14 × 14) has rank 10 and is
+   singular, so ``\\mathbf{G} + 0.01\\mathbf{I}`` is inverted.
+3. **Equivalence of GBLUP and SNP-BLUP**: GBLUP animal solutions ``\\hat{\\mathbf{a}}``
+   equal ``\\mathbf{Z} \\hat{\\mathbf{g}}`` from SNP-BLUP, here up to the regularization of
+   ``\\mathbf{G}`` (within 0.01). The selection index, which needs no inverse of
+   ``\\mathbf{G}``, reproduces the SNP-BLUP values.
 4. **Back-solving Marker Effects from GBLUP** (Example 11.4; Strandén & Garrick, 2009):
    ```math
-   \\hat{g} = \\frac{1}{k} Z' G^{-1} \\hat{a}
+   \\hat{\\mathbf{g}} = \\frac{1}{k} \\mathbf{Z}' \\mathbf{G}^{-1} \\hat{\\mathbf{a}}
    ```
-5. **Selection Index Form of GBLUP** (Example 11.5):
-   Prediction for candidates without solving the full MME:
-   ``\\hat{a}_2 = G_{21} (G_{11} + \\alpha I)^{-1} (y_1 - \\mathbf{1}\\hat{\\mu})``.
-   Back-solving and the index are written out and compared with
-   `snp_from_gblup` and `gblup_index`.
+5. **Selection Index Form of GBLUP** (Example 11.5): Prediction for candidates without
+   solving the full MME: ``\\hat{\\mathbf{a}}_2 = \\mathbf{G}_{21} (\\mathbf{G}_{11} +
+   \\alpha \\mathbf{I})^{-1} (\\mathbf{y}_1 - \\mathbf{1}\\hat{\\mu})``. Back-solving and
+   the index are written out and compared with `snp_from_gblup` and `gblup_index`.
 6.  **Realized Accuracy vs Theoretical Reliability** (Section 11.9): Validation correlation
-   ``r = \\mathrm{cor}(\\hat{a}_{\\mathrm{cand}}, y_{\\mathrm{cand}})`` compared with mean
-   theoretical reliability.
+   ``r = \\mathrm{cor}(\\hat{\\mathbf{a}}_{\\mathrm{cand}}, \\mathbf{y}_{\\mathrm{cand}})``
+   compared with mean theoretical reliability.
 
 # Returns
 A `NamedTuple` with fields:

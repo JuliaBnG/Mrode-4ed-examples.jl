@@ -7,14 +7,15 @@ Example 4.1: Univariate animal model for pre-weaning gain (WWG) of beef calves
 # Model Formulation
 The standard animal model is:
 ```math
-y = Xb + Za + e
+\\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{Z}\\mathbf{a} + \\mathbf{e}
 ```
 where:
-- ``y`` is the vector of pre-weaning gain records (5 calves: animals 4 to 8).
-- ``b`` is the vector of fixed sex effects (Male, Female).
-- ``a`` is the vector of random additive genetic effects (breeding values)
-  for all 8 animals in the pedigree, with ``\\mathrm{var}(a) = A \\sigma_a^2``.
-- ``e`` is the vector of random residual errors, with ``\\mathrm{var}(e) = R``.
+- ``\\mathbf{y}`` is the vector of pre-weaning gain records (5 calves: animals 4 to 8).
+- ``\\mathbf{b}`` is the vector of fixed sex effects (Male, Female).
+- ``\\mathbf{a}`` is the vector of random additive genetic effects (breeding values) for all
+  8 animals in the pedigree, with ``\\mathrm{var}(\\mathbf{a}) = \\mathbf{A} \\sigma_a^2``.
+- ``\\mathbf{e}`` is the vector of random residual errors, with ``\\mathrm{var}(\\mathbf{e})
+  = \\mathbf{R}``.
 - Variance components: ``\\sigma_a^2 = 20.0``, ``\\sigma_e^2 = 40.0``.
 
 # Key Concepts Illustrated
@@ -22,31 +23,34 @@ where:
    in one `DataFrame`; the founders (1–3) have no records, and their sex
    is `missing` as it is not given in the book. `ainv(ped)` only uses the
    `sire` and `dam` columns, and animal IDs are the row numbers.
-2. **MME, general form** (any ``R``, e.g. heterogeneous residual variances):
+2. **MME, general form** (any ``\\mathbf{R}``, e.g. heterogeneous residual variances):
    ```math
    \\begin{bmatrix}
-   X'R^{-1}X & X'R^{-1}Z \\\\
-   Z'R^{-1}X & Z'R^{-1}Z + A^{-1}/\\sigma_a^2
+   \\mathbf{X}'\\mathbf{R}^{-1}\\mathbf{X} & \\mathbf{X}'\\mathbf{R}^{-1}\\mathbf{Z} \\\\
+   \\mathbf{Z}'\\mathbf{R}^{-1}\\mathbf{X} & \\mathbf{Z}'\\mathbf{R}^{-1}\\mathbf{Z} +
+       \\mathbf{A}^{-1}/\\sigma_a^2
    \\end{bmatrix}
-   \\begin{bmatrix}\\hat{b} \\\\ \\hat{a}\\end{bmatrix} =
-   \\begin{bmatrix}X'R^{-1}y \\\\ Z'R^{-1}y\\end{bmatrix}.
+   \\begin{bmatrix}\\hat{\\mathbf{b}} \\\\ \\hat{\\mathbf{a}}\\end{bmatrix} =
+   \\begin{bmatrix}\\mathbf{X}'\\mathbf{R}^{-1}\\mathbf{y} \\\\
+       \\mathbf{Z}'\\mathbf{R}^{-1}\\mathbf{y}\\end{bmatrix}.
    ```
-   Here ``\\mathrm{PEV} = C^{-1}`` directly.
-3. **MME, ``R = I\\sigma_e^2``**: multiplying through by ``\\sigma_e^2`` gives
-   the form printed in the book, with ``\\lambda = \\sigma_e^2/\\sigma_a^2 = 2``:
+   Here ``\\mathrm{PEV} = \\mathbf{C}^{-1}`` directly.
+3. **MME, ``\\mathbf{R} = \\mathbf{I}\\sigma_e^2``**: multiplying through by ``\\sigma_e^2``
+   gives the form printed in the book, with ``\\lambda = \\sigma_e^2/\\sigma_a^2 = 2``:
    ```math
    \\begin{bmatrix}
-   X'X & X'Z \\\\
-   Z'X & Z'Z + \\lambda A^{-1}
+   \\mathbf{X}'\\mathbf{X} & \\mathbf{X}'\\mathbf{Z} \\\\
+   \\mathbf{Z}'\\mathbf{X} & \\mathbf{Z}'\\mathbf{Z} + \\lambda \\mathbf{A}^{-1}
    \\end{bmatrix}
-   \\begin{bmatrix}\\hat{b} \\\\ \\hat{a}\\end{bmatrix} =
-   \\begin{bmatrix}X'y \\\\ Z'y\\end{bmatrix}.
+   \\begin{bmatrix}\\hat{\\mathbf{b}} \\\\ \\hat{\\mathbf{a}}\\end{bmatrix} =
+   \\begin{bmatrix}\\mathbf{X}'\\mathbf{y} \\\\ \\mathbf{Z}'\\mathbf{y}\\end{bmatrix}.
    ```
    This needs a single ratio ``\\lambda``, i.e. homogeneous residuals.
    Both forms are written out explicitly and compared with `mme`.
 4. **Accuracy of Evaluations** (Section 4.3.3):
    - Prediction error variance: ``\\mathrm{PEV}_i = d_i \\sigma_e^2``, where ``d_i`` is the
-     ``i``-th diagonal element of the animal block of ``C^{-1}`` of the ``\\lambda`` form.
+     ``i``-th diagonal element of the animal block of ``\\mathbf{C}^{-1}`` of the
+     ``\\lambda`` form.
    - Reliability: ``r_i^2 = 1 - \\mathrm{PEV}_i / \\sigma_a^2 = 1 - d_i \\lambda``.
    - Standard error of prediction: ``\\mathrm{SEP}_i = \\sqrt{\\mathrm{PEV}_i}``.
 5. **Partition of EBV** (Sections 4.3.1–4.3.2):
@@ -62,7 +66,7 @@ A `NamedTuple` with fields:
 - `ped`: The data with columns `ebv`, `d`, `r2`, `sep`, `PA`, `YD` and `PC` added.
 - `b`: Fixed effect solutions (sex).
 - `a`: Vector of estimated breeding values (EBVs) for animals 1 to 8.
-- `C`: Full inverse of the MME coefficient matrix ``C^{-1}`` (``\\lambda`` form).
+- `C`: Full inverse of the MME coefficient matrix ``\\mathbf{C}^{-1}`` (``\\lambda`` form).
 - `partition`: Results of EBV decomposition (PA, YD, PC, weights, and DYD).
 """
 function ex_04_1()

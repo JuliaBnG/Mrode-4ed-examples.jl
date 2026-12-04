@@ -15,8 +15,8 @@ where:
 - Fixed lactation curve has order 4 (Legendre polynomials ``\\phi_0`` to ``\\phi_4``).
 - Random animal additive genetic regressions ``a_j`` and permanent environment regressions
   ``pe_j`` have order 2 (Legendre polynomials ``\\phi_0`` to ``\\phi_2``).
-- Genetic covariance matrix for regression coefficients: ``G`` (3 × 3).
-- Permanent environmental covariance matrix: ``P`` (3 × 3).
+- Genetic covariance matrix for regression coefficients: ``\\mathbf{G}`` (3 × 3).
+- Permanent environmental covariance matrix: ``\\mathbf{P}`` (3 × 3).
 - Residual variance: ``\\sigma_e^2 = 3.710``.
 
 # Key Concepts Illustrated
@@ -24,24 +24,28 @@ where:
    day); random regression coefficients, 305-day values, and reliabilities are added as
    columns of the pedigree `DataFrame`.
 2. **Random Regression Design Matrices**: Constructed with diagonal covariable weights
-   `Diagonal(ϕ[:, c]) * Z`. The MME follow the ``T'T + \\Sigma`` form of Example 10.1 with
-   ``Z_{RR} =
-   [\\mathrm{Diag}(\\phi_0)Z\\ \\mathrm{Diag}(\\phi_1)Z\\ \\mathrm{Diag}(\\phi_2)Z]``
-   in place of ``Z`` and ``\\sigma_e^2 G^{-1} \\otimes A^{-1}`` in place of
-   ``\\lambda_a A^{-1}`` (and similarly for PE), verified against `mme`.
-3. **305-Day Breeding Values and PE**: Summed across lactation days using
-   ``t = \\sum_{d=6}^{310} \\phi(d)``, with ``\\mathrm{EBV}_{305} = u t``.
-4. **Reliability of Linear Functions of Random Regressions** (Section 10.3.4):
-   For a linear function ``k' u`` with ``k = t``,
-   ``\\mathrm{rel} = 1 - \\frac{t' C^{ii} t}{t' G t}``.
+   `Diagonal(ϕ[:, c]) * Z`. The MME follow the ``\\mathbf{T}'\\mathbf{T} +
+   \\boldsymbol{\\Sigma}`` form of Example 10.1 with ``\\mathbf{Z}_{RR} =
+   [\\mathrm{Diag}(\\boldsymbol{\\phi}_0)\\mathbf{Z}\\
+   \\mathrm{Diag}(\\boldsymbol{\\phi}_1)\\mathbf{Z}\\
+   \\mathrm{Diag}(\\boldsymbol{\\phi}_2)\\mathbf{Z}]`` in place of ``\\mathbf{Z}`` and
+   ``\\sigma_e^2 \\mathbf{G}^{-1} \\otimes \\mathbf{A}^{-1}`` in place of ``\\lambda_a
+   \\mathbf{A}^{-1}`` (and similarly for PE), verified against `mme`.
+3. **305-Day Breeding Values and PE**: Summed across lactation days using ``\\mathbf{t} =
+   \\sum_{d=6}^{310} \\boldsymbol{\\phi}(d)``, with ``\\mathrm{EBV}_{305} = \\mathbf{u}
+   \\mathbf{t}``.
+4. **Reliability of Linear Functions of Random Regressions** (Section 10.3.4): For a linear
+   function ``\\mathbf{k}' \\mathbf{u}`` with ``\\mathbf{k} = \\mathbf{t}``, ``\\mathrm{rel}
+   = 1 - \\frac{\\mathbf{t}' \\mathbf{C}^{ii} \\mathbf{t}}{\\mathbf{t}' \\mathbf{G}
+   \\mathbf{t}}``.
 5. **Decomposition of Random Regressions** (Section 10.3.2):
    Multi-trait partition into PA, YD, and PC across Legendre coefficients.
 
 # Notes on Text Discrepancies
-1. Vector ``t``: The book sums Legendre polynomials built from 4-decimal rounded
+1. Vector ``\\mathbf{t}``: The book sums Legendre polynomials built from 4-decimal rounded
    coefficients, causing slight differences in ``t_3`` (-1.5561 vs -1.5451).
-2. The quadratic form ``k' P k`` is printed as 323462.969; the book's own ``t`` and ``P``
-   give 320126.
+2. The quadratic form ``\\mathbf{k}' \\mathbf{P} \\mathbf{k}`` is printed as 323462.969; the
+   book's own ``\\mathbf{t}`` and ``\\mathbf{P}`` give 320126.
 
 # Returns
 A `NamedTuple` with fields:

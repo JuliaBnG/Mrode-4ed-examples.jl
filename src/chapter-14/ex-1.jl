@@ -10,44 +10,49 @@ In crossbred and admixed populations with breeds 1 and 2:
 1.  **Breed-Specific Partial Relationship Matrices** (Example 14.1; García-Cortés & Toro,
    2006): The total additive genetic variance is partitioned into breed-origin components:
    ```math
-   a = a^{(1)} + a^{(2)} + a^{(12)}
+   \\mathbf{a} = \\mathbf{a}^{(1)} + \\mathbf{a}^{(2)} + \\mathbf{a}^{(12)}
    ```
-   with ``\\mathrm{var}(a^{(1)}) = A_1 \\sigma_1^2``,
-   ``\\mathrm{var}(a^{(2)}) = A_2 \\sigma_2^2``, and segregation variance
-   ``\\mathrm{var}(a^{(12)}) = A_{12} \\sigma_{12}^2``. ``A_1, A_2`` are constructed from
-   breed compositions ``F`` via `partial_nrm`, and ``A_{12}`` from segregation coefficients
-   ``h_{12}``.
+   with ``\\mathrm{var}(\\mathbf{a}^{(1)}) = \\mathbf{A}_1 \\sigma_1^2``,
+   ``\\mathrm{var}(\\mathbf{a}^{(2)}) = \\mathbf{A}_2 \\sigma_2^2``, and segregation
+   variance ``\\mathrm{var}(\\mathbf{a}^{(12)}) = \\mathbf{A}_{12} \\sigma_{12}^2``.
+   ``\\mathbf{A}_1, \\mathbf{A}_2`` are constructed from breed compositions ``\\mathbf{F}``
+   via `partial_nrm`, and ``\\mathbf{A}_{12}`` from segregation coefficients ``h_{12}``.
 2.  **Equivalent Combined Model**: Solves directly for total merit with overall covariance
-   ``G = \\sigma_1^2 A_1 + \\sigma_2^2 A_2 + \\sigma_{12}^2 A_{12}``, proving
-   ``\\hat{a} = \\hat{a}^{(1)} + \\hat{a}^{(2)} + \\hat{a}^{(12)}``.
+   ``\\mathbf{G} = \\sigma_1^2 \\mathbf{A}_1 + \\sigma_2^2 \\mathbf{A}_2 + \\sigma_{12}^2
+   \\mathbf{A}_{12}``, proving ``\\hat{\\mathbf{a}} = \\hat{\\mathbf{a}}^{(1)} +
+   \\hat{\\mathbf{a}}^{(2)} + \\hat{\\mathbf{a}}^{(12)}``.
 3. **Random-Regression Approximation** (Example 14.2; Strandén & Mäntysaari, 2013):
-   Approximates the partial relationship model using the standard pedigree ``A`` with
-   covariables ``\\sqrt{f_1}, \\sqrt{f_2}, \\sqrt{h_{12}}``.
+   Approximates the partial relationship model using the standard pedigree ``\\mathbf{A}``
+   with covariables ``\\sqrt{f_1}, \\sqrt{f_2}, \\sqrt{h_{12}}``.
 
 # Key Concepts Illustrated
 1. **One table for all animals**: Pedigree, herd, phenotype, breed fractions (`f1`, `f2`),
    segregation coefficients (`h12`), and the genetic predictions from all three models are
    kept side by side as columns of `animals`.
-2. **Writing out the MME of all three models as ``T'T + \\Sigma``**:
-   - **Model 1 (partial relationships)**: ``T = [X\\ Z_1\\ Z_2\\ Z_{12}]``, where ``Z_k``
-     picks the animals with ``f_k > 0`` (or ``h_{12} > 0``) and ``\\Sigma`` holds
-     ``\\sigma_e^2/\\sigma_k^2`` times the generalized inverses of ``A_1, A_2, A_{12}``
-     (animals with zero contribution in a partial matrix have zero rows/columns and are
-     constrained to zero).
-   - **Model 2 (combined model)**: With one record per animal (``Z = I``), the MME reduce to
-     ``[X'X\\ X';\\ X\\ I + \\sigma_e^2 G^{-1}]`` and give ``\\hat{a} = \\hat{a}^{(1)} +
-     \\hat{a}^{(2)} + \\hat{a}^{(12)}``.
-   - **Model 3 (random-regression approximation, Example 14.2)**: ``T`` uses the diagonal
-     covariables ``\\mathrm{Diag}(\\sqrt{f_1}), \\mathrm{Diag}(\\sqrt{f_2}),
-     \\mathrm{Diag}(\\sqrt{h_{12}})``, and ``\\Sigma`` uses the full-pedigree ``A``
-     restricted to the animals carrying each component.
-   All three explicit systems are checked against `mme`.
+2. **Writing out the MME of all three models as ``\\mathbf{T}'\\mathbf{T} +
+   \\boldsymbol{\\Sigma}``**:
+   - **Model 1 (partial relationships)**: ``\\mathbf{T} = [\\mathbf{X}\\ \\mathbf{Z}_1\\
+     \\mathbf{Z}_2\\ \\mathbf{Z}_{12}]``, where ``\\mathbf{Z}_k`` picks the animals with
+     ``f_k > 0`` (or ``h_{12} > 0``) and ``\\boldsymbol{\\Sigma}`` holds
+     ``\\sigma_e^2/\\sigma_k^2`` times the generalized inverses of ``\\mathbf{A}_1,
+     \\mathbf{A}_2, \\mathbf{A}_{12}`` (animals with zero contribution in a partial matrix
+     have zero rows/columns and are constrained to zero).
+   - **Model 2 (combined model)**: With one record per animal (``\\mathbf{Z} =
+     \\mathbf{I}``), the MME reduce to ``[\\mathbf{X}'\\mathbf{X}\\ \\mathbf{X}';\\
+     \\mathbf{X}\\ \\mathbf{I} + \\sigma_e^2 \\mathbf{G}^{-1}]`` and give
+     ``\\hat{\\mathbf{a}} = \\hat{\\mathbf{a}}^{(1)} + \\hat{\\mathbf{a}}^{(2)} +
+     \\hat{\\mathbf{a}}^{(12)}``.
+   - **Model 3 (random-regression approximation, Example 14.2)**: ``\\mathbf{T}`` uses the
+     diagonal covariables ``\\mathrm{Diag}(\\sqrt{f_1}), \\mathrm{Diag}(\\sqrt{f_2}),
+     \\mathrm{Diag}(\\sqrt{h_{12}})``, and ``\\boldsymbol{\\Sigma}`` uses the full-pedigree
+     ``\\mathbf{A}`` restricted to the animals carrying each component. All three explicit
+     systems are checked against `mme`.
 
 # Note on Text Discrepancy
 In Example 14.2, Table 14.3 of the book lists the weighted breed contributions
-``\\sqrt{f_p}\\,\\hat{u}_p`` and ``\\sqrt{h_{12}}\\,\\hat{u}_{12}`` (which sum directly to
-the total breeding value ``\\hat{a}^*``) rather than the raw random-regression coefficients
-``\\hat{u}_p``.
+``\\sqrt{f_p}\\,\\hat{\\mathbf{u}}_p`` and ``\\sqrt{h_{12}}\\,\\hat{\\mathbf{u}}_{12}``
+(which sum directly to the total breeding value ``\\hat{\\mathbf{a}}^*``) rather than the
+raw random-regression coefficients ``\\hat{\\mathbf{u}}_p``.
 
 # Returns
 A `NamedTuple` with fields:

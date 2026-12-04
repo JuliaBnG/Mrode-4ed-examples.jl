@@ -9,29 +9,31 @@ When multi-marker linkage disequilibrium provides extra information beyond singl
 phased chromosomal segments (haplotypes) can be grouped into blocks and each block treated
 as a multiallelic locus whose haplotype alleles are coded as biallelic pseudo-SNPs:
 ```math
-y = \\mathbf{1}\\mu + a_h + e
+\\mathbf{y} = \\mathbf{1}\\mu + \\mathbf{a}_h + \\mathbf{e}
 ```
 where:
 - Haplotypes across 9 SNPs are partitioned into 3 consecutive blocks of 3 SNPs.
 -  Each unique haplotype allele in a block is treated as a pseudo-SNP with dosage 0, 1, or 2
   (`pseudo_snps`).
--  A haplotype-based genomic relationship matrix ``G_h`` is constructed from centered
-  pseudo-SNPs.
-- Solves GBLUP using both the standard SNP-based ``G`` and the haplotype-based ``G_h``.
+-  A haplotype-based genomic relationship matrix ``\\mathbf{G}_h`` is constructed from
+  centered pseudo-SNPs.
+- Solves GBLUP using both the standard SNP-based ``\\mathbf{G}`` and the haplotype-based
+  ``\\mathbf{G}_h``.
 
 # Key Concepts Illustrated
-1. **Pseudo-SNP coding** written out: per block, the distinct haplotypes are
-   the alleles and the dosage is the number of strands carrying each; compared
-   with `pseudo_snps`. ``G_h = Z_hZ_h'/2\\sum pq`` from the centred pseudo-SNPs.
-2. **GBLUP** with ``W = I`` (one record per animal), MME
-   ``[n\\ \\mathbf{1}';\\ \\mathbf{1}\\ I + \\lambda K^{-1}]`` for each ``K``; written out
-   and compared with `mme`. The DGV of all three models are columns of a table of animals.
+1. **Pseudo-SNP coding** written out: per block, the distinct haplotypes are the alleles and
+   the dosage is the number of strands carrying each; compared with `pseudo_snps`.
+   ``\\mathbf{G}_h = \\mathbf{Z}_h\\mathbf{Z}_h'/2\\sum pq`` from the centred pseudo-SNPs.
+2. **GBLUP** with ``\\mathbf{W} = \\mathbf{I}`` (one record per animal), MME ``[n\\
+   \\mathbf{1}';\\ \\mathbf{1}\\ \\mathbf{I} + \\lambda \\mathbf{K}^{-1}]`` for each
+   ``\\mathbf{K}``; written out and compared with `mme`. The DGV of all three models are
+   columns of a table of animals.
 
 # Notes on Text Discrepancies
 1.  The book prints animal 5's block-2 pseudo-SNPs as `01000`, although its haplotypes `001`
-   and `000` give `01001`. The book's printed ``G_h``, ``2\\sum pq = 4.42``, and haplotype
-   GBLUP solutions were computed from the misprinted row. Both the printed version and the
-   corrected version are checked.
+   and `000` give `01001`. The book's printed ``\\mathbf{G}_h``, ``2\\sum pq = 4.42``, and
+   haplotype GBLUP solutions were computed from the misprinted row. Both the printed version
+   and the corrected version are checked.
 2.  The book states a correlation of 0.999 between SNP and haplotype DGVs; the correlation
    from the book's own printed solutions is 0.992.
 

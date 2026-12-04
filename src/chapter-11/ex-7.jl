@@ -6,34 +6,38 @@ Example 11.7: Genomic prediction with a residual polygenic effect
 
 # Model Formulation
 When markers do not capture all genetic variation (e.g. incomplete LD or rare variants),
-a residual polygenic effect ``u`` is included alongside genomic effects:
+a residual polygenic effect ``\\mathbf{u}`` is included alongside genomic effects:
 ```math
-a = u + a_g
+\\mathbf{a} = \\mathbf{u} + \\mathbf{a}_g
 ```
 where:
--  ``u \\sim N(0, A \\sigma_u^2)`` is the residual polygenic effect (here 10% of
-  ``\\sigma_a^2``: ``\\sigma_u^2 = 0.1 \\sigma_a^2``).
--  ``a_g`` is the genomic component (here 90% of ``\\sigma_a^2``:
+-  ``\\mathbf{u} \\sim N(\\mathbf{0}, \\mathbf{A} \\sigma_u^2)`` is the residual polygenic
+  effect (here 10% of ``\\sigma_a^2``: ``\\sigma_u^2 = 0.1 \\sigma_a^2``).
+-  ``\\mathbf{a}_g`` is the genomic component (here 90% of ``\\sigma_a^2``:
   ``\\sigma_g^2 = 0.9 \\sigma_a^2``).
 - Two equivalent models are formulated:
-  1.  **SNP-BLUP + Polygenic** (Eqn 11.14): Fits random SNP effects ``g`` and random animal
-     effect ``u``.
-  2.  **GBLUP + Polygenic** (Eqn 11.16): Fits two random animal effects
-     (``u \\sim N(0, A \\sigma_u^2)`` and ``a_g \\sim N(0, G \\sigma_g^2)``).
+  1.  **SNP-BLUP + Polygenic** (Eqn 11.14): Fits random SNP effects ``\\mathbf{g}`` and
+     random animal effect ``\\mathbf{u}``.
+  2.  **GBLUP + Polygenic** (Eqn 11.16): Fits two random animal effects (``\\mathbf{u} \\sim
+     N(\\mathbf{0}, \\mathbf{A} \\sigma_u^2)`` and ``\\mathbf{a}_g \\sim N(\\mathbf{0},
+     \\mathbf{G} \\sigma_g^2)``).
 
 # Key Concepts Illustrated
-1. **Two genetic effects per record**: a polygenic effect through ``W`` with
-   ``A^{-1}``, and a genomic one, either SNP effects through ``Z`` or a second
-   animal effect through the same ``W`` with ``G^{-1}``. Both models are written
-   as ``T'T + \\Sigma`` (``T = [X\\ W\\ Z]`` or ``[X\\ W\\ W]``) and compared with `mme`.
+1. **Two genetic effects per record**: a polygenic effect through ``\\mathbf{W}`` with
+   ``\\mathbf{A}^{-1}``, and a genomic one, either SNP effects through ``\\mathbf{Z}`` or a
+   second animal effect through the same ``\\mathbf{W}`` with ``\\mathbf{G}^{-1}``. Both
+   models are written as ``\\mathbf{T}'\\mathbf{T} + \\boldsymbol{\\Sigma}`` (``\\mathbf{T}
+   = [\\mathbf{X}\\ \\mathbf{W}\\ \\mathbf{Z}]`` or ``[\\mathbf{X}\\ \\mathbf{W}\\
+   \\mathbf{W}]``) and compared with `mme`.
 2. **Tables**: polygenic, genomic and total values of both models are added as
    columns of the bull table.
 
 # Notes on Text Discrepancies
 The book's Table 11.4 headings label the results as "DGV", but the printed values represent
-``\\mathrm{DGV} + \\hat{u}`` (genomic breeding value including the polygenic effect).
-Furthermore, the polygenic component was computed using a 5-generation pedigree relationship
-matrix ``A`` printed in Example 11.3 rather than the 2-generation pedigree of Table 11.1.
+``\\mathrm{DGV} + \\hat{\\mathbf{u}}`` (genomic breeding value including the polygenic
+effect). Furthermore, the polygenic component was computed using a 5-generation pedigree
+relationship matrix ``\\mathbf{A}`` printed in Example 11.3 rather than the 2-generation
+pedigree of Table 11.1.
 
 # Returns
 A `NamedTuple` with fields:

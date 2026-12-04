@@ -5,14 +5,14 @@ Examples 19.1 & 19.2: Solving the Mixed Model Equations by Jacobi and Gauss–Se
 (Mrode & Pocrnic, 2023, Section 19.4).
 
 # Model Formulation
-For the linear system ``Cx = r`` (here the 10-equation univariate animal model MME of
-[`ex_04_1`](@ref)):
+For the linear system ``\\mathbf{C}\\mathbf{x} = \\mathbf{r}`` (here the 10-equation
+univariate animal model MME of [`ex_04_1`](@ref)):
 - **Jacobi iteration with relaxation factor ``\\omega_i``** (Example 19.1):
   ```math
   x_i^{(k+1)} = x_i^{(k)} + \\frac{\\omega_i}{C_{ii}} \\left( r_i - \\sum_{j=1}^n
       C_{ij} x_j^{(k)} \\right)
   ```
-  Every equation is updated using only the previous round's vector ``x^{(k)}``. An
+  Every equation is updated using only the previous round's vector ``\\mathbf{x}^{(k)}``. An
   under-relaxation weight ``\\omega_i = 0.8`` is applied to the animal equations (with
   ``\\omega_i = 1.0`` on the fixed sex equations) so that the iteration converges.
 - **Gauss–Seidel iteration** (Example 19.2):
@@ -24,14 +24,15 @@ For the linear system ``Cx = r`` (here the 10-equation univariate animal model M
   the same sweep, converging faster without needing under-relaxation.
 
 # Key Concepts Illustrated
-1. **Computing Mrode's starting values from the data table**: In `data_19`, the
-   starting vector ``x^{(0)}`` is computed directly from the `DataFrame` of records using
+1. **Computing Mrode's starting values from the data table**: In `data_19`, the starting
+   vector ``\\mathbf{x}^{(0)}`` is computed directly from the `DataFrame` of records using
    `groupby` (raw sex means for fixed effects, deviations from the sex mean for recorded
    calves, and 0 for unrecorded ancestors).
 2. **Both iterative schemes written out as explicit loops**: We write out the 20 rounds of
    relaxed Jacobi and Gauss–Seidel in plain Julia, verify that they match `jacobi` and
    `gauss_seidel`, and tabulate Mrode's relative squared-change convergence criterion
-   ``\\|x^{(k)} - x^{(k-1)}\\|^2 / \\|x^{(k)}\\|^2`` side by side by round.
+   ``\\|\\mathbf{x}^{(k)} - \\mathbf{x}^{(k-1)}\\|^2 / \\|\\mathbf{x}^{(k)}\\|^2`` side by
+   side by round.
 
 # Returns
 A `DataFrame` with columns `round`, `conv_jacobi`, and `conv_gauss_seidel` over the 20

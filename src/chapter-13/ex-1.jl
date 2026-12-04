@@ -7,28 +7,30 @@ Example 13.1: Animal model with separate additive and dominance effects from ped
 # Model Formulation
 Phenotypes are partitioned into additive genetic values and dominance deviations:
 ```math
-y = Xb + Za + Zd + e
+\\mathbf{y} = \\mathbf{X}\\mathbf{b} + \\mathbf{Z}\\mathbf{a} + \\mathbf{Z}\\mathbf{d} +
+    \\mathbf{e}
 ```
 where:
-- ``b`` is the fixed pen effect (pens 1 and 2).
--  ``a`` is the random additive genetic effect (breeding value), with
-  ``\\mathrm{var}(a) = A \\sigma_a^2``.
--  ``d`` is the random dominance genetic deviation, with
-  ``\\mathrm{var}(d) = D \\sigma_d^2``.
--  Pedigree dominance matrix ``D`` is constructed via Cockerham's rule (`drm(ped)`): the
-  dominance relationship between individuals ``i`` and ``j`` with parents ``(s_i, d_i)`` and
-  ``(s_j, d_j)`` is:
-  ``D_{ij} = \\frac{1}{4}(A_{s_i s_j} A_{d_i d_j} + A_{s_i d_j} A_{d_i s_j})``.
+- ``\\mathbf{b}`` is the fixed pen effect (pens 1 and 2).
+-  ``\\mathbf{a}`` is the random additive genetic effect (breeding value), with
+  ``\\mathrm{var}(\\mathbf{a}) = \\mathbf{A} \\sigma_a^2``.
+-  ``\\mathbf{d}`` is the random dominance genetic deviation, with
+  ``\\mathrm{var}(\\mathbf{d}) = \\mathbf{D} \\sigma_d^2``.
+-  Pedigree dominance matrix ``\\mathbf{D}`` is constructed via Cockerham's rule
+  (`drm(ped)`): the dominance relationship between individuals ``i`` and ``j`` with parents
+  ``(s_i, d_i)`` and ``(s_j, d_j)`` is: ``D_{ij} = \\frac{1}{4}(A_{s_i s_j} A_{d_i d_j} +
+  A_{s_i d_j} A_{d_i s_j})``.
 -  Variance components: ``\\sigma_a^2 = 90.0``, ``\\sigma_d^2 = 80.0``,
   ``\\sigma_e^2 = 120.0``.
 
 # Key Concepts Illustrated
 1. **One table for the data**: pedigree, pen and weaning weight of all 12 pigs;
    breeding values and dominance deviations are added as columns.
-2. **``D`` by Cockerham's rule**, written out and compared with `drm`.
-3. **MME** as ``T'T + \\Sigma`` with ``T = [X\\ Z\\ Z]`` (the same ``Z`` for additive and
-   dominance effects) and ``\\Sigma`` holding ``\\lambda_a A^{-1}`` and
-   ``\\lambda_d D^{-1}``; compared with `mme`.
+2. **``\\mathbf{D}`` by Cockerham's rule**, written out and compared with `drm`.
+3. **MME** as ``\\mathbf{T}'\\mathbf{T} + \\boldsymbol{\\Sigma}`` with ``\\mathbf{T} =
+   [\\mathbf{X}\\ \\mathbf{Z}\\ \\mathbf{Z}]`` (the same ``\\mathbf{Z}`` for additive and
+   dominance effects) and ``\\boldsymbol{\\Sigma}`` holding ``\\lambda_a \\mathbf{A}^{-1}``
+   and ``\\lambda_d \\mathbf{D}^{-1}``; compared with `mme`.
 
 # Returns
 A `NamedTuple` with fields:

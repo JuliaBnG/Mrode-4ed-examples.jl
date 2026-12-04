@@ -14,20 +14,21 @@ q_i = \\hat{\\mu} + \\hat{d}_i
 where:
 -  ``\\mu = 2 p_{\\mathrm{base}}`` is the expected gene content in the unselected base
   population.
--  ``d`` is the vector of animal genetic deviations in gene content, predicted via BLUP
-  using ``A^{-1}``.
+-  ``\\mathbf{d}`` is the vector of animal genetic deviations in gene content, predicted via
+  BLUP using ``\\mathbf{A}^{-1}``.
 -  Imputed gene contents can be rounded to integer genotypes (0, 1, 2) or used as expected
   dosage probabilities. The linear predictor is not bounded to ``[0, 2]`` (animal 9 gets
   ``-0.18`` for SNP 1), so rounded values are clamped.
--  GLS estimator (Garcia-Baccino et al., 2017):
-  ``\\hat{\\mu} = \\frac{\\mathbf{1}' A_{22}^{-1} M_{:, 1}}{\\mathbf{1}' A_{22}^{-1}
+-  GLS estimator (Garcia-Baccino et al., 2017): ``\\hat{\\mu} = \\frac{\\mathbf{1}'
+  \\mathbf{A}_{22}^{-1} \\mathbf{M}_{:, 1}}{\\mathbf{1}' \\mathbf{A}_{22}^{-1}
   \\mathbf{1}}`` (mean gene content of SNP 1; the book reports 0.575).
 
 # Key Concepts Illustrated
-1. **Every SNP is a trait with the same MME**:
-   ``[X'X\\ X'W;\\ W'X\\ W'W + \\lambda A^{-1}]\\,[\\mu';\\ D] = [X'M;\\ W'M]`` is solved
-   for all SNPs at once with a matrix right-hand side; compared with
-   `base_allele_frequencies`.
+1. **Every SNP is a trait with the same MME**: ``[\\mathbf{X}'\\mathbf{X}\\
+   \\mathbf{X}'\\mathbf{W};\\ \\mathbf{W}'\\mathbf{X}\\ \\mathbf{W}'\\mathbf{W} + \\lambda
+   \\mathbf{A}^{-1}]\\,[\\boldsymbol{\\mu}';\\ \\mathbf{D}] = [\\mathbf{X}'\\mathbf{M};\\
+   \\mathbf{W}'\\mathbf{M}]`` is solved for all SNPs at once with a matrix right-hand side;
+   compared with `base_allele_frequencies`.
 2. **Tables**: observed and predicted gene content of SNP 1 as columns of
    the pedigree; base allele frequencies next to the frequencies among the
    genotyped bulls; imputed genotypes of the ungenotyped ancestors.
@@ -35,7 +36,7 @@ where:
 # Returns
 A `NamedTuple` with fields:
 - `p`: Base allele frequencies for all 10 SNPs.
-- `μ`: Base population gene content expectations (``2 p``).
+- `μ`: Base population gene content expectations (``2 \\mathbf{p}``).
 - `d`: Matrix of BLUP gene content deviations for all 26 animals across 10 SNPs.
 - `ped`: The pedigree with `genotyped`, `snp1` (observed), `d1`, `q1` and `q1_rounded`
   added.
